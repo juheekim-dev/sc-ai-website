@@ -559,20 +559,13 @@
   @media(max-width:680px){.soft-cta{margin-top:44px}.soft-cta-btn{margin-top:22px;width:100%;justify-content:center}}
 
   /* 제품 페이지 끝 '다른 제품 안내' — 함께 쓰는 순서(ProductFlow, 11/26 시안 1안 + 연결 2안). 세 단계 카드(AI 면접 → AI 역량검사 → 대면 면접),
-     세 단계 그림 모두 히어로 화면 구성(.hero-stage) — 1·2단계는 각 제품 히어로(흰 바탕·어두운 화면), 3단계는 반대로 카드 전체가 어둡고(.pf-step.dark) 그림 속 '핵심 후보' 화면은 흰색. 상대 제품 카드에만 블루 테두리·버튼.
+     세 단계 그림 모두 히어로 화면 구성(.hero-stage) — 1·2단계는 각 제품 히어로(흰 바탕·어두운 화면), 3단계도 같은 흰 카드(11/30 세일즈덱과 같게, 그 전엔 남색→블랙 .pf-step.dark) — 그림 속 '핵심 후보' 화면은 흰색. 상대 제품 카드에만 블루 테두리·버튼.
      카드 사이는 흰 원 안의 블루 꺾쇠(점선 화살표 대신, 모바일은 아래 방향) */
   .pflow{list-style:none;margin:44px auto 0;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
-  .pf-step{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)} /* 11/27 "홈 제품 카드처럼" — 흰 카드 + 테두리, 그림 칸(.pf-thumb)만 연한 블루. 3단계는 .pf-step.dark가 덮는다 */
+  .pf-step{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)} /* 11/27 "홈 제품 카드처럼" — 흰 카드 + 테두리, 그림 칸(.pf-thumb)만 연한 블루. 3단계도 같은 카드(11/30 세일즈덱 대면 면접 카드와 같게) */
   .pf-step.go{box-shadow:0 18px 40px -20px rgba(51,106,255,.45)} /* 누를 수 있는 카드 — 옅은 블루 그림자 */
   .pf-thumb{aspect-ratio:4/3;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;display:grid;place-items:center;padding:8px 10px;overflow:hidden;background:#F4F8FE} /* 홈 제품 카드 그림 칸(.ask-demo)과 같은 연한 블루. 글 칸과의 경계는 색으로만(선 없음) */
   .pf-thumb .hero-stage{width:90%}
-  /* 3단계 대면 면접 카드(11/26 "카드 배경을 어둡게(AI 면접·AI 역검이랑 반대로), 위 화면은 화이트로") — 카드 전체를 문제 띠(.band.dark)와 같은 남색→블랙으로.
-     글자색은 어두운 바탕에서 쓰는 값(.role-banner .blue·.final p와 같음) */
-  .pf-step.dark{background:radial-gradient(120% 80% at 50% 0%,rgba(51,106,255,.42) 0%,rgba(51,106,255,0) 72%),linear-gradient(180deg,#13214A 0%,#0A1129 45%,#030509 100%);border-color:transparent} /* 11/26 "위쪽에 살짝 브랜드 컬러" → "조금 더 내려오게" — 위 가운데에 --blue(#336AFF) 빛, 세로로 카드 약 80%까지 */
-  .pf-step.dark .pf-thumb{background:none}
-  .pf-step.dark .pf-no{color:#7DA9FF}
-  .pf-step.dark h3{color:#fff}
-  .pf-step.dark .pf-body p{color:#AEB9D4}
   /* 3단계 검사 결과 뱃지(11/26) — 1·2단계 버튼 자리. 이름 + 블루 등급 알약 */
   .pf-grades{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:nowrap;gap:6px} /* 11/26 "두 뱃지를 일렬로 나란히" — 줄바꿈 없이, 좁은 데스크톱에선 글자만 조금 줄인다 */
   .pf-grades li{display:inline-flex;align-items:center;gap:6px;padding:5px 5px 5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:clamp(11.5px,1.1vw,13px);font-weight:600;color:#DCE4F5;white-space:nowrap}
@@ -583,8 +576,7 @@
   .pf-body p{font-size:15px;color:var(--slate)}
   .pf-here{margin-left:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--slate-2)}
   .pf-here::before{content:"·";margin-right:8px}
-  /* 1·2단계(흰 카드) 등급 뱃지 — 3단계(어두운 카드)와 같은 모양, 밝은 색 */
-  .pf-step:not(.dark) .pf-grades li{background:var(--soft);border-color:var(--line);color:var(--ink)} /* 흰 글 칸 위 연한 뱃지 */
+  .pf-grades li{background:var(--soft);border-color:var(--line);color:var(--ink)} /* 세 카드 모두 흰 글 칸 위 연한 뱃지(11/30 3단계도 흰 카드) */
   /* 상대 제품 카드 — 카드 전체가 링크(.pf-link가 카드를 덮는다). 호버하면 떠오르고 오른쪽 아래 화살표 원이 나타난다 */
   .pf-step.go{transition:transform .25s ease,box-shadow .25s ease}
   .pf-link{position:absolute;inset:0;z-index:2;border-radius:var(--r)}

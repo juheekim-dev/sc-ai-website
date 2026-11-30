@@ -8,7 +8,7 @@ import HeroStage, { type HeroStageData } from "./HeroStage";
 // 지금 보는 제품에는 '지금 보는 제품' 표시만, 상대 제품 카드는 카드 전체가 링크(호버하면 떠오르고 화살표). 홈(current 없음)은 두 제품 카드 모두 링크.
 // 세 카드 아래는 같은 모양의 등급 뱃지(1단계 AI 면접 적합 · 2단계 AI 역량검사 추천 · 3단계 둘 다) — 11/26 버튼·회색 칩·뱃지가 섞여 어색하다는 피드백으로 통일. 카드 사이는 흰 원 안의 꺾쇠. 스타일은 app/landing.css(.pflow).
 // 3단계 그림(11/26 시안 '나' 디벨롭): 히어로와 같은 구성 — '핵심 후보' 화면 + 흰 카드 2장(대면 면접 확인 포인트·검사 결과) + 칩 + 점선, 레이어마다 모션.
-// 같은 날 "카드 배경을 어둡게(AI 면접·AI 역검이랑 반대로), 위 화면은 화이트로": 1·2단계(흰 카드)와 반대로 3단계 카드 전체를 어둡게(.pf-step.dark), 그림 속 화면은 흰색.
+// 3단계 카드도 1·2단계와 같은 흰 카드(그림 칸만 연한 블루) — 11/30 "세일즈덱 대면 면접 카드 배경으로". 11/26~11/30엔 카드 전체가 남색→블랙(.pf-step.dark)이었다.
 // 이름은 가상, 첫 후보 사진은 사용자가 준 목업 에셋. 원본은 _docs/홈페이지 개편/도식/캡처가공(f2f-l-*).
 const F2F: { title: string; sub: string; grades: { name: string; grade: string }[]; stage: HeroStageData } = {
   title: "대면 면접",
@@ -55,7 +55,7 @@ export default function ProductFlow({ current }: { current?: ProductHref }) {
             </li>
           );
         })}
-        <li className="pf-step dark">
+        <li className="pf-step">
           <div className="pf-thumb"><HeroStage {...F2F.stage} live={false} /></div>
           <div className="pf-body">
             <span className="pf-no">{PRODUCTS.length + 1}단계</span>
