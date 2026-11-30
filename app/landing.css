@@ -1149,22 +1149,23 @@
   .lv-who small{display:block;font-size:11px;font-weight:500;color:var(--slate-2);overflow:hidden;text-overflow:ellipsis}
   .lv-st{margin-left:auto;font-size:10.5px;font-weight:700;color:#2E8B5A;white-space:nowrap}
   .lv-list li.on .lv-st{color:var(--blue-d)}
-  .lv-focus{padding:12px;background:#1B2233;display:grid;gap:6px;min-width:0}
+  /* 11/30 시안 A안("남색 판이라 화면 3개가 묻힌다") — 판을 연한 블루로, 화면마다 그림자. 시안: _docs/홈페이지 개편/실시간모니터링_레이아웃_시안2.html */
+  .lv-focus{padding:16px;background:#F4F8FE;display:grid;gap:10px;min-width:0}
   .lv-top{display:grid;font-size:11.5px;font-weight:700}
   .lv-top>span{grid-area:1/1;display:flex;align-items:center;gap:6px}
   .lv-top i{width:7px;height:7px;border-radius:50%}
-  .lv-t1{color:#9DB8FF}.lv-t1 i{background:var(--blue)}
-  .lv-t0{color:#8FD3AE;opacity:0}.lv-t0 i{background:#3FBF7F}
+  .lv-t1{color:var(--blue-d)}.lv-t1 i{background:var(--blue)}
+  .lv-t0{color:#2E8B5A;opacity:0}.lv-t0 i{background:#3FBF7F} /* 연한 블루 판 위라 진한 초록(11/30) */
   .lv-st.sw{display:grid}.lv-st.sw>span{grid-area:1/1;text-align:right}
   .lv-s0{color:#2E8B5A;opacity:0}
-  .lv-v{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:16/10;background:#121722}
+  .lv-v{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/10;background:#181818;box-shadow:0 10px 24px -14px rgba(20,40,90,.45)}
   .lv-v img{display:block;width:100%;height:100%;object-fit:cover}
   .lv-chip{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;line-height:1;color:#fff;background:rgba(20,28,46,.72);border-radius:999px;padding:3px 6px}
   .lv-corner{fill:none;stroke:var(--blue);stroke-width:2.5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
   .lv-eye{fill:none;stroke:var(--blue);stroke-width:1.5px;vector-effect:non-scaling-stroke} /* 시선 이탈 — 두 눈을 감싸는 가는 박스(11/27) */
   .lv-cams{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .lv-name{font-size:11.5px;color:#8E99B3}
-  .lv-name b{color:#fff;margin-right:6px}
+  .lv-name{font-size:11.5px;color:var(--slate-2)}
+  .lv-name b{color:var(--ink);margin-right:6px}
   /* 모션(8초 반복) — 26%에 AI 감지: 김서연 줄이 둘째 자리에서 맨 위로(lvUp, 이도윤은 lvDown), 테두리·배경(lvOn), 상태 글자와 오른쪽 위 표시가 바뀌고(lvShow/lvHide), 정면 모서리가 잡힌다(lvLock).
      기본 스타일은 '감지 뒤' 모습 — 움직임을 줄인 설정에선 그대로 멈춘다 */
   @media (prefers-reduced-motion:no-preference){
