@@ -5,11 +5,11 @@
   /* 히어로+VALUE 연속 그라데이션 — 아래로 갈수록 흰색 */
   /* 다크 히어로를 헤더 높이(65px)만큼 위로 끌어올려 화면 최상단(y=0)부터 채운다.
      GNB는 최상단에서 숨김이라 상단 패딩 불필요 → 콘텐츠를 히어로 정중앙에 배치(.decl align-items:center). */
-  /* 11/26 바탕은 브랜드 배경 이미지 모양을 키컬러(#3A6FFF·#2144A5)로 그린 FlutedGlassBg 캔버스. 이 그라데이션은 WebGL이 없을 때의 대체 바탕(같은 색) */
-  .hero-bg{position:relative;overflow:hidden;margin-top:-65px;background:linear-gradient(90deg,#3A6FFF 0%,#3A6FFF 46%,#2144A5 54%,#2144A5 100%)}
+  /* 11/30 바탕은 로고 '<>' 모양 가로 띠(ChevronBandsBg 캔버스 — 가운데 남색, 양 끝 키컬러 블루). 이 그라데이션은 WebGL이 없을 때의 대체 바탕(같은 색) */
+  .hero-bg{position:relative;overflow:hidden;margin-top:-65px;background:linear-gradient(90deg,#3A6FFF 0%,#2144A5 30%,#2144A5 70%,#3A6FFF 100%)}
   /* GNB 반전(흰 로고·투명 메뉴버튼)은 다크 섹션(data-nav="dark") 위에서만 적용 —
      색 전환 로직은 theme.css의 header.nav-invert(SSOT), 감지는 partials.js. */
-  /* 플루티드 글래스 바탕(FlutedGlassBg) — 히어로 전체를 덮는 WebGL 캔버스 */
+  /* '<>' 띠 바탕(ChevronBandsBg) — 히어로 전체를 덮는 WebGL 캔버스 */
   .hero-bg #hero-glass{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;display:block}
   /* 히어로 강조어 그라데이션 모션 — 다크 배경용 밝은 톤(시안빛 블루→바이올렛) 가로 흐름 */
   /* 헤드라인: 키워드(수천 명·상위 후보)는 화이트, 나머지는 하늘색 그라데이션 */
@@ -761,8 +761,8 @@
   .final{color:#fff;text-align:center;position:relative;overflow:hidden;
       width:min(1200px,100% - 48px);margin:clamp(28px,4vw,56px) auto;
       border-radius:clamp(28px,3.2vw,44px);padding:clamp(64px,8vw,112px) clamp(24px,4vw,56px);
-      /* 11/26 홈 히어로와 같은 유리 배경(FlutedGlassBg 캔버스, 키컬러). 이 그라데이션은 WebGL이 없을 때의 대체 바탕 */
-      background:linear-gradient(90deg,#3A6FFF 0%,#3A6FFF 46%,#2144A5 54%,#2144A5 100%)}
+      /* 11/30 홈 히어로와 같은 '<>' 띠 배경(ChevronBandsBg 캔버스). 이 그라데이션은 WebGL이 없을 때의 대체 바탕 */
+      background:linear-gradient(90deg,#3A6FFF 0%,#2144A5 30%,#2144A5 70%,#3A6FFF 100%)}
   .final #final-glass{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;display:block}
   .final .wrap{position:relative;z-index:1}
   /* 히어로(.decl h1) 카피 스타일과 동일하게: 전체 볼드 화이트 + 큰 사이즈 + 좁은 자간 */

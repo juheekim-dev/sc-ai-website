@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import FlutedGlassBg from "@/components/FlutedGlassBg";
+import ChevronBandsBg from "@/components/ChevronBandsBg";
 
 /**
  * 마지막 CTA — 홈·/ai-interview·/ai-assessment 공용(SSOT). 스타일은 app/landing.css(.final).
- * 바탕은 홈 히어로와 같은 유리 배경(FlutedGlassBg — 키컬러 #3A6FFF·#2144A5, 물결, 11/26). 예전 어두운 바탕 + 입자 수렴 모션(HeroParticles)은 뺐다.
+ * 바탕은 홈 히어로와 같은 '<>' 띠 배경(ChevronBandsBg — 남색 마름모 + 키컬러 블루, 띠 물결, 11/30). 그 전 유리 물결(FlutedGlassBg)·입자 모션(HeroParticles)은 뺐다.
  * 바탕이 밝아 버튼은 흰색(btn-white). 제목은 before + word + after 로 이어 붙인다.
  * points를 주면 버튼 아래에 차별점 띠(세 칸, .final-points)를 붙인다 — AI 역량검사(2026-11-25, 히어로 아래에서 옮김).
  */
@@ -23,7 +23,7 @@ export default function FinalCta({
 }) {
   return (
     <section className="final" id="final" data-nav="dark">
-      <FlutedGlassBg canvasId="final-glass" />
+      <ChevronBandsBg canvasId="final-glass" />
       <div className="wrap">
         <h2>{before}<span className="real-cta" id="real-cta">{word}</span>{after}</h2>
         <p>{lead}</p>
