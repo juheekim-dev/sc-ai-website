@@ -18,11 +18,12 @@ const SITE_URL = "https://www.supercoder.co";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AI면접 · AI 면접으로 검증된 인재만 | 채용 자동화 SaaS",
+    // 사이트 이름은 'AI면접' 그대로 둔다(11/30 결정 — 검색으로 들어오는 사람은 'AI 면접'으로 찾는다. 브랜드 슈퍼코더는 아직 덜 알려짐). 2제품 개편으로 설명만 AI 역량검사까지.
+    default: "AI면접 · AI 면접·AI 역량검사로 검증된 인재만 | 채용 검증 솔루션",
     template: "%s · AI면접",
   },
   description:
-    "AI 면접이 지원자를 자동 검증하고, 채용팀에는 검증된 핵심 인재 리포트만 전달합니다. 가짜 이력서·과장 스펙을 걸러내는 채용 검증 솔루션 AI면접.",
+    "AI 면접이 1차 면접을 대신하고, AI 역량검사가 실제 과제로 실무 역량을 확인합니다. 채용팀은 검증된 핵심 후보만 만납니다. 가짜 이력서·과장 스펙을 걸러내는 채용 검증 솔루션 AI면접.",
   applicationName: "AI면접",
   verification: {
     google: "cENYN-zUA2ecZGbCMZ8HIaWgnx5AfBaN2-XPVHJhaaQ",
@@ -42,15 +43,15 @@ export const metadata: Metadata = {
     siteName: "AI면접",
     locale: "ko_KR",
     url: SITE_URL,
-    title: "AI 면접으로 검증된 인재만 만나세요 · AI면접",
-    description: "AI 면접이 지원자를 자동 검증하고, 채용팀에는 검증된 핵심 인재 리포트만 전달합니다.",
-    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
+    title: "AI 면접·AI 역량검사로 검증된 인재만 만나세요 · AI면접",
+    description: "AI 면접과 AI 역량검사로 지원자를 먼저 검증하고, 채용팀은 핵심 후보만 만납니다.",
+    images: [{ url: "/og-home.png", width: 1200, height: 630 }], // 공유 썸네일 — 원본 _docs/홈페이지 개편/OG이미지(og.html·make.sh)
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI 면접으로 검증된 인재만 만나세요 · AI면접",
-    description: "AI 면접이 자동 검증하고, 검증된 핵심 인재 리포트만 전달합니다.",
-    images: ["/og-image.png?v=3"],
+    title: "AI 면접·AI 역량검사로 검증된 인재만 만나세요 · AI면접",
+    description: "AI 면접과 AI 역량검사로 지원자를 먼저 검증하고, 채용팀은 핵심 후보만 만납니다.",
+    images: ["/og-home.png"],
   },
 };
 

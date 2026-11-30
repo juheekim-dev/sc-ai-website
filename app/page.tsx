@@ -87,7 +87,7 @@ export default async function HomePage() {
         url: "https://www.supercoder.co/",
         logo: "https://www.supercoder.co/apple-touch-icon.png",
         description:
-          "AI 면접으로 지원자를 자동 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
+          "AI 면접과 AI 역량검사로 지원자를 먼저 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
         sameAs: ["https://www.linkedin.com/company/74284643/", "https://www.instagram.com/supercoder_kr/", "https://www.youtube.com/@supercoder7974", "https://www.facebook.com/supercoder.kr/"], // 푸터 SNS와 같은 주소(components/SiteFooter.tsx SOCIAL)
       },
       { "@type": "WebSite", name: "AI면접", url: "https://www.supercoder.co/", inLanguage: "ko-KR" },

@@ -19,15 +19,15 @@ export const revalidate = 3600; // ISR 1시간 — 홈과 같은 주기. 분 단
 
 // ⚠️ title 에는 사이트명을 넣지 않는다 — layout.tsx 의 template("%s · AI면접")이 붙인다.
 const FALLBACK_METADATA: Metadata = {
-  title: "AI 면접 — 질문부터 검증 리포트까지",
+  title: "AI 면접 솔루션 — 1차 면접은 AI가, 검증 리포트까지",
   description:
-    "채용공고를 넣으면 AI가 평가 기준과 질문을 만들고, 지원자 답변에 꼬리질문을 이어 갑니다. 채용팀은 검증 리포트를 보고 만날 사람을 정합니다.",
+    "AI 면접 솔루션. 채용공고나 이력서를 넣으면 AI가 평가 기준과 질문을 만들고, 지원자 답변에 꼬리질문을 이어 갑니다. 채용팀은 검증 리포트를 보고 만날 사람을 정합니다.",
   alternates: { canonical: "/ai-interview" },
   openGraph: {
-    title: "슈퍼코더 AI 면접 — 질문부터 검증 리포트까지",
-    description: "AI가 질문하고, 지원자 답변을 분석해 검증 리포트 한 장으로 정리합니다.",
+    title: "AI 면접 — 1차 면접, AI가 봅니다",
+    description: "답에 따라 꼬리질문을 이어 가고, 채용팀은 검증 리포트를 보고 만날 사람을 정합니다.",
     url: "/ai-interview",
-    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
+    images: [{ url: "/og-ai-interview.png", width: 1200, height: 630 }], // 원본 _docs/홈페이지 개편/OG이미지
   },
 };
 export function generateMetadata() {

@@ -2102,7 +2102,7 @@ function SeoManager() {
                 <input type="text" id="seo-ogt" placeholder="비우면 위 제목 사용" value={form.og_title} onChange={(e) => set("og_title", e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="seo-ogi">OG 이미지 경로 <span className="hint-inline">예: /og-image.png</span></label>
+                <label htmlFor="seo-ogi">OG 이미지 경로 <span className="hint-inline">예: /og-home.png</span></label>
                 <input type="text" id="seo-ogi" placeholder="비우면 기본 이미지 사용" value={form.og_image} onChange={(e) => set("og_image", e.target.value)} />
               </div>
             </div>

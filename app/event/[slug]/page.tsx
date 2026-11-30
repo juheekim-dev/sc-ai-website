@@ -56,7 +56,7 @@ export async function generateMetadata({
       title: `${e.title} 참가자 모집`,
       description: e.excerpt,
       url: `/event/${e.slug}`,
-      images: [{ url: e.ogImage ?? "/og-image.png?v=3", width: 1200, height: 630 }],
+      images: [{ url: e.ogImage ?? "/og-home.png", width: 1200, height: 630 }],
       tags: TAGS,
     },
     /* layout 의 twitter 는 홈 문구("AI 면접으로 검증된 인재만 만나세요")라 이 페이지를
@@ -65,7 +65,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${e.title} 참가자 모집`,
       description: e.excerpt,
-      images: [e.ogImage ?? "/og-image.png?v=3"],
+      images: [e.ogImage ?? "/og-home.png"],
     },
   };
   return buildPageMetadata(`/event/${e.slug}`, fallback);
