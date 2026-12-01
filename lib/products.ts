@@ -24,6 +24,30 @@ export const PRODUCTS = [
 
 export type ProductHref = (typeof PRODUCTS)[number]["href"];
 
+// 제품 페이지 구조화 데이터(Service) — AI 검색(AEO)이 두 제품을 별개 서비스로 알아보게(2026-12-01).
+// SoftwareApplication은 쓰지 않는다: Google이 aggregateRating/review를 요구하는데 실데이터가 없어 8/7에 홈에서 뺐다(app/page.tsx 주석).
+// Service는 리치 결과 대상이 아니라 그런 필수 항목이 없다. 회사 이름은 홈 Organization과 같은 'AI면접'(사이트 이름 결정 11/30).
+export function productServiceLd(href: ProductHref, description: string) {
+  const p = PRODUCTS.find((x) => x.href === href)!;
+  return {
+    "@type": "Service",
+    "@id": `https://www.supercoder.co${href}#service`,
+    name: p.title,
+    serviceType: p.title,
+    description,
+    url: `https://www.supercoder.co${href}`,
+    provider: {
+      "@type": "Organization",
+      name: "AI면접",
+      alternateName: ["Supercoder", "슈퍼코더"],
+      url: "https://www.supercoder.co/",
+    },
+    audience: { "@type": "BusinessAudience", audienceType: "기업 채용팀·인사담당자" },
+    areaServed: "KR",
+    availableLanguage: "ko",
+  };
+}
+
 // 제품 히어로 화면(HeroStage 데이터) — 제품 페이지 히어로(ProductHero)와 함께 쓰는 순서 썸네일(ProductFlow)이 같이 쓴다(2026-11-26 SSOT로 옮김).
 export const HERO: Record<ProductHref, HeroStageData> = {
   // AI 면접(11/25 B안 3차): 화면 + AI 면접관 오브 카드 + 리포트 카드. 화면은 AI 역량검사와 같은 어두운 색(#181818, 11/25 4차 — 흰 화면에서 바꿈).

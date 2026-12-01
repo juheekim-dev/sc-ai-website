@@ -12,13 +12,16 @@ import SecuritySection from "@/components/SecuritySection";
 import FaqList from "@/components/FaqList";
 import ProductFlow from "@/components/ProductFlow";
 import TypeTabs, { type TypeItem } from "@/components/TypeTabs";
-import { HERO } from "@/lib/products";
+import { HERO, productServiceLd } from "@/lib/products";
 import FinalCta from "@/components/FinalCta";
 import { buildPageMetadata } from "@/lib/pageSeo";
 
 export const revalidate = 3600; // ISR 1시간 — 홈과 같은 주기. 분 단위로 줄이지 않는다(ISR Writes 한도, CLAUDE.md '렌더링·캐시')
 
 // ⚠️ title 에는 사이트명을 넣지 않는다 — layout.tsx 의 template("%s · AI면접")이 붙인다.
+// 공유 설명 — 링크드인이 100자 미만이면 경고해서 100자 이상으로(2026-12-01). 사실 근거는 아래 주석의 소개자료.
+const OG_DESC =
+  "지원자가 AI 어시스턴트와 함께 실제 업무 과제를 풉니다. 결과물과 함께 AI에 무엇을 맡기고 어떻게 검증했는지까지 평가하고, 제출 뒤 AI 인터뷰로 이해도를 확인합니다. 개발·비개발 직군 모두 볼 수 있습니다.";
 const FALLBACK_METADATA: Metadata = {
   title: "AI 역량검사 — AI를 쓰는 실력을 실제 과제로 봅니다",
   description:
@@ -26,10 +29,12 @@ const FALLBACK_METADATA: Metadata = {
   alternates: { canonical: "/ai-assessment" },
   openGraph: {
     title: "AI 역량검사 — AI를 쓰는 실력, 과제로 봅니다",
-    description: "결과물은 물론, AI에 무엇을 맡기고 어떻게 검증했는지까지 평가합니다.",
+    description: OG_DESC,
     url: "/ai-assessment",
     images: [{ url: "/og-ai-assessment.png", width: 1200, height: 630 }], // 원본 _docs/홈페이지 개편/OG이미지
   },
+  // X(트위터) 카드도 페이지별로 — 없으면 layout.tsx의 홈 카드(og-home)가 나간다(2026-12-01)
+  twitter: { card: "summary_large_image", title: "AI 역량검사 — AI를 쓰는 실력, 과제로 봅니다", description: OG_DESC, images: ["/og-ai-assessment.png"] },
 };
 export function generateMetadata() {
   return buildPageMetadata("/ai-assessment", FALLBACK_METADATA);
@@ -103,8 +108,10 @@ const FAQS = [
 const plain = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })),
+  "@graph": [
+    { "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })) },
+    productServiceLd("/ai-assessment", OG_DESC), // AI 검색이 제품을 별개 서비스로 알아보게(lib/products.ts)
+  ],
 };
 
 // 섹션 흐름(2026-11-25 정리 — "중복되고 길다"는 피드백, 프로그래머스 AI 역량평가 페이지 흐름 참고: 비교 → 진행 방식 → 유형 → 운영 → CTA)
