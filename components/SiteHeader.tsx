@@ -4,17 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { trackEvent } from "@/lib/track";
-import { EVENTS } from "@/lib/events";
 import { PRODUCTS } from "@/lib/products";
 
 /**
- * '이벤트' 메뉴의 목적지.
- * 행사가 한 건뿐이면 /event 는 상세로 되돌려 보낸다(app/event/page.tsx 의 redirect).
- * 메뉴가 /event 를 거쳐 가면 그 사이 본문이 통째로 비어 푸터가 헤더 바로 밑까지 올라왔다가
- * 상세가 다시 그려진다 — 행사 상세에서 '이벤트'를 누르면 푸터가 먼저 보였다(2026-09-30).
- * 같은 조건으로 상세 주소를 바로 건다. 두 건 이상이 되면 자동으로 목록(/event)으로 돌아간다.
+ * '이벤트' 메뉴의 목적지 — 이벤트 목록.
+ * 2026-12-01 목록형으로 전환하며 '행사가 한 건이면 상세로 바로 보내기'를 없앴다(app/event/page.tsx).
  */
-const EVENT_HREF = EVENTS.length === 1 ? `/event/${EVENTS[0].slug}` : "/event";
+const EVENT_HREF = "/event";
 
 /**
  * '로그인'(ai.supercoder.co)은 GA4 자동 아웃바운드 클릭으로 잡히지 않는다 —

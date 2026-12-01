@@ -3,54 +3,37 @@
    상세(읽기 폭·타이포·표·태그·하단 CTA)는 app/blog/[id]/post.css 를 그대로 쓴다.
    여기에는 이벤트에만 있는 것만 둔다. */
 
-/* ── /event 목록의 행사 한 건 ─────────────────────────────
-   블로그식 커버 카드(.post-card)를 쓰지 않는다. 커버 이미지가 없는 동안
-   빈 그라데이션 박스가 화면 대부분을 차지하고, 정작 지원자가 알아야 할
-   "어떤 직군을, 언제까지"는 안 보였다.
-   요약 한 블록 + 채용 카드로 바꿔 목록에서 바로 지원까지 간다. */
-.ev-entry{max-width:980px;margin:0 auto;padding:0 0 8px}
-.ev-entry+.ev-entry{margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
-/* 상단 배너 박스 — 지원 페이지(app/event/[slug]/apply/career.css)의 .career-banner 와 같은 문법.
-   이미지 없이 그라데이션으로 만들어, 포스터 디자인이 나오면 background 만 덮으면 된다. */
-/* 배너 전체가 상세로 가는 링크다 — 안에 링크를 또 두지 않는다(어디를 눌러야 하는지 헷갈린다) */
-.ev-banner{
-  display:block;text-decoration:none;
-  position:relative;overflow:hidden;border-radius:var(--r);
-  background:linear-gradient(135deg,#1B3B8F 0%,var(--blue) 62%,var(--blue-2) 100%);
-  color:#fff;padding:clamp(38px,4.4vw,58px) clamp(28px,4vw,52px);transition:.15s
-}
-.ev-banner:hover{box-shadow:0 18px 40px -22px rgba(20,40,90,.6);transform:translateY(-2px)}
-.ev-banner:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.ev-banner__status,.ev-banner__title,.ev-banner__excerpt,.ev-banner__meta{display:block}
-/* 배경 장식 원 — 지원 페이지 배너와 같은 위치 */
-.ev-banner::after{
-  content:"";position:absolute;right:-58px;bottom:-84px;width:240px;height:240px;
-  border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none
-}
-.ev-banner>*{position:relative}
-
-.ev-banner__status{
-  display:inline-block;border-radius:999px;padding:5px 12px;
-  background:rgba(255,255,255,.18);color:#fff;
-  font-size:12.5px;font-weight:700;letter-spacing:-.01em
-}
-.ev-banner__title{
-  margin:16px 0 0;font-size:clamp(26px,3.6vw,38px);font-weight:700;
-  line-height:1.3;letter-spacing:-.025em;word-break:keep-all;color:#fff
-}
-.ev-banner__excerpt{
-  margin:14px 0 0;font-size:clamp(15.5px,1.4vw,17px);line-height:1.68;
-  color:rgba(255,255,255,.88);word-break:keep-all;max-width:60ch
-}
-.ev-banner__meta{
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);
-  font-size:14px;font-weight:600;color:rgba(255,255,255,.92)
-}
-
-@media(max-width:560px){
-  .ev-banner{padding:28px 22px 24px}
-  .ev-banner__meta{flex-direction:column;align-items:flex-start;gap:10px}
+/* ── /event 목록 — 게시판형(시안 A, 2026-12-01) ─────────────────
+   공지사항처럼 한 줄에 상태 · 이벤트명(+한 줄 소개) · 모집 기간. 행사가 해마다 쌓여도 한 화면에서 훑는다.
+   (그 전엔 큰 배너 .ev-banner → 블로그 카드형을 거쳤다. 시안은 아티팩트 '이벤트 목록 시안')
+   머리줄은 데스크톱에서만, 모바일은 상태 → 제목·소개 → 기간 순으로 쌓는다. */
+.ev-board{max-width:980px;margin:0 auto}
+.ev-board__head,.ev-board__row{display:grid;grid-template-columns:96px minmax(0,1fr) 180px 20px;gap:20px;align-items:center}
+.ev-board__head{padding:0 16px 12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700;color:var(--slate-2)}
+.ev-board__row{padding:20px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .15s}
+a.ev-board__row:hover{background:var(--soft)}
+a.ev-board__row:hover .ev-board__title{color:var(--blue-d)}
+a.ev-board__row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ev-board__title{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all;transition:color .15s}
+.ev-board__sub{margin-top:4px;font-size:14px;line-height:1.55;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-board__date{font-size:14.5px;font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-board__arrow{font-size:13px;color:var(--slate-2)}
+.ev-board__row.is-next{background:var(--soft)}
+.ev-board__row.is-next .ev-board__title{color:var(--blue-d)}
+/* 모집 상태 뱃지 — 모집 중만 블루로 채우고, 예정·준비 중은 옅은 블루, 마감은 회색 */
+.ev-status{justify-self:start;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
+.ev-status.open{background:var(--blue);color:#fff}
+.ev-status.upcoming{background:var(--soft-2);color:var(--blue-d)}
+.ev-status.closed{background:#EEF0F4;color:var(--slate)}
+@media(max-width:760px){
+  .ev-board__head{display:none}
+  .ev-board__row{grid-template-columns:minmax(0,1fr) 16px;gap:8px 12px;padding:18px 4px}
+  .ev-board__row>.ev-status{grid-column:1}
+  .ev-board__body,.ev-board__date{grid-column:1}
+  .ev-board__arrow{grid-column:2;grid-row:1 / span 3}
+  .ev-board__sub{white-space:normal}
+  .ev-board__date{font-size:13.5px}
+  .ev-board__row.is-next .ev-board__date{display:none}
 }
 
 /* ── 대문 아래 공고 카드 ──────────────────────────────────

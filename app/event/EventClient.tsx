@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { STATUS_LABEL, type EventItem, type EventStatus } from "@/lib/events";
+import { STATUS_LABEL, applyRange, type EventItem, type EventStatus } from "@/lib/events";
 
 type Row = EventItem & { status: EventStatus };
 
@@ -22,6 +22,8 @@ export default function EventClient({ events }: { events: Row[] }) {
   const [query, setQuery] = useState("");
 
   const showSearch = events.length >= SEARCH_MIN;
+  // 모집 중·예정 행사가 없으면(행사와 행사 사이) 다음 행사 안내 카드를 띄운다
+  const showNext = !events.some((e) => e.status !== "closed");
   const q = query.trim().toLowerCase();
 
   const tabs = useMemo(
@@ -73,7 +75,7 @@ export default function EventClient({ events }: { events: Row[] }) {
             </div>
           )}
 
-          {tabs.length > 1 && (
+          {tabs.length > 2 && ( // '전체' + 상태 두 가지 이상일 때만 — 상태가 하나뿐이면 고를 게 없다
             <div className="blog-filter">
               {tabs.map((t) => (
                 <button
@@ -103,25 +105,39 @@ export default function EventClient({ events }: { events: Row[] }) {
                   &lsquo;{query.trim()}&rsquo; 검색 결과 {filtered.length}건
                 </div>
               )}
-              {/* 행사 한 건 = 요약 한 블록 + 그 행사의 채용 카드.
-                  큰 커버 이미지를 쓰던 카드를 걷어냈다 — 이미지가 없는 동안 자리만 차지하고,
-                  정작 지원자가 알아야 할 "어떤 직군을, 언제까지"가 안 보였다.
-                  공고가 없는 행사는 요약 블록만 나오고, 상세 링크로 넘어간다. */}
-              {/* 목록에는 행사 배너만 둔다. 어떤 직군을 뽑는지는 상세에서 보여준다 —
-                  목록과 상세에 같은 카드를 두 번 두면 들어온 사람이 같은 화면을 두 번 본다.
-                  배너 전체가 상세로 가는 링크다(안에 링크를 또 넣지 않는다). */}
-              {filtered.map((e) => (
-                <article key={e.slug} className="ev-entry">
-                  <Link href={`/event/${e.slug}`} className="ev-banner">
-                    <span className="ev-banner__status">{STATUS_LABEL[e.status]}</span>
-                    <span className="ev-banner__title">{e.title}</span>
-                    <span className="ev-banner__excerpt">{e.excerpt}</span>
-                    <span className="ev-banner__meta">
-                      <span>{e.period}</span>
-                    </span>
+              {/* 2026-12-01 게시판형 목록(시안 A) — 한 줄에 상태 · 이벤트명(+한 줄 소개) · 모집 기간.
+                  행사가 해마다 쌓여도 한 화면에서 훑을 수 있게. 줄 전체가 상세 링크다.
+                  모집 중·예정 행사가 하나도 없으면(행사 사이 기간) 맨 위에 '다음 이벤트 준비 중' 줄을 둔다. */}
+              <div className="ev-board">
+                <div className="ev-board__head" aria-hidden="true">
+                  <span>상태</span>
+                  <span>이벤트</span>
+                  <span>모집 기간</span>
+                  <span></span>
+                </div>
+                {showNext && activeTab === "전체" && !q && (
+                  <div className="ev-board__row is-next">
+                    <span className="ev-status upcoming">준비 중</span>
+                    <div className="ev-board__body">
+                      <h2 className="ev-board__title">다음 AI 면접 이벤트를 준비하고 있어요</h2>
+                      <p className="ev-board__sub">일정이 정해지면 이 페이지에서 가장 먼저 알려드립니다.</p>
+                    </div>
+                    <span className="ev-board__date">—</span>
+                    <span></span>
+                  </div>
+                )}
+                {filtered.map((e) => (
+                  <Link key={e.slug} href={`/event/${e.slug}`} className="ev-board__row">
+                    <span className={`ev-status ${e.status}`}>{STATUS_LABEL[e.status]}</span>
+                    <div className="ev-board__body">
+                      <h2 className="ev-board__title">{e.title}</h2>
+                      <p className="ev-board__sub">{e.lead || e.excerpt}</p>
+                    </div>
+                    <span className="ev-board__date">{applyRange(e)}</span>
+                    <i className="fa-solid fa-chevron-right ev-board__arrow" aria-hidden="true"></i>
                   </Link>
-                </article>
-              ))}
+                ))}
+              </div>
             </>
           )}
         </div>

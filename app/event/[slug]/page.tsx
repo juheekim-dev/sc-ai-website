@@ -428,16 +428,12 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
         }
       >
         <div className="ev-hero__inner">
-          {/* 행사가 한 건뿐이면 /event 가 이 페이지로 되돌려 보내므로(목록 건너뛰기) 링크를 숨긴다 —
-              누르면 제자리로 돌아오는 링크가 된다. 두 건 이상이면 자동으로 다시 나온다.
-              div 자체를 조건부로 둔다 — 비어 있어도 margin-bottom 24px 이 그대로 남는다. */}
-          {EVENTS.length > 1 && (
-            <div className="ev-hero__top">
-              <Link href="/event" className="ev-hero__back">
-                <i className="fa-solid fa-arrow-left"></i> 이벤트 목록
-              </Link>
-            </div>
-          )}
+          {/* 이벤트 목록으로 — 2026-12-01 목록형 전환 뒤로 항상 보인다(예전엔 행사가 한 건이면 숨겼다). */}
+          <div className="ev-hero__top">
+            <Link href="/event" className="ev-hero__back">
+              <i className="fa-solid fa-arrow-left"></i> 이벤트 목록
+            </Link>
+          </div>
           {/* 가상기업 로고 — 히어로 왼쪽 위 빈자리에 둔다. 제목 블록은 아래에 붙어 있어 밀리지 않는다.
               로고만 둔다 — 옆에 글자를 붙이지 않는다(2026-09-30).
               ⚠️ 바로 위 GNB 의 Supercoder 로고와 심볼·서체가 같다. 흰색 반전형이라 구분되는 것이므로
