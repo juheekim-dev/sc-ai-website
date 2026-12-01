@@ -39,7 +39,7 @@ export default function BlogClient({ posts, error }: { posts: PostListItem[]; er
     <>
       <section className="blog-head">
         <div className="wrap">
-          <h1>채용을 바꾸는<br />AI 면접 인사이트</h1>
+          <h1>채용을 바꾸는 AI 면접 인사이트</h1>
           <p className="lead">AI 면접, 채용 검증, HR 트렌드까지 — 더 나은 채용을 위한 이야기를 전합니다.</p>
 
           <div className="blog-search">
