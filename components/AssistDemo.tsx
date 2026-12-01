@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import DemoPanel from "./DemoPanel";
+import { fastMs, inViewThreshold } from "@/lib/motion";
 
 // AI 역량검사 '과제 화면' 그림 — 히어로의 AI 어시스턴트 카드(어두운 바탕)를 HTML로 크게 그린 것(홈 05 제품 카드·/ai-assessment 진행 방식).
 // 11/26 "ChatGPT에 글을 쓰는 것처럼" 시안 A안 + "답이 길게": 아래 입력창에 지시가 한 글자씩 써지고 → 전송 → 말풍선으로 올라가고 →
@@ -29,7 +30,7 @@ export default function AssistDemo() {
     }
     let run = 0; // 화면에서 벗어나거나 언마운트되면 run이 바뀌어 진행 중인 루프가 멈춘다
     const sleep = (ms: number, id: number) =>
-      new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
+      new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), fastMs(ms)));
     const loop = async (id: number) => {
       try {
         for (;;) {
@@ -63,7 +64,7 @@ export default function AssistDemo() {
     const io = new IntersectionObserver(([e]) => {
       run++;
       if (e.isIntersecting) loop(run);
-    }, { threshold: 0.3 });
+    }, { threshold: inViewThreshold(0.3) });
     io.observe(el);
     return () => {
       run++;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { inViewThreshold } from "@/lib/motion";
 
 // 문제 → 해결 세 쌍(.pair-list) — AI 면접·AI 역량검사 공용 문제 띠. 스타일·모션은 app/landing.css(.pair-list).
 // 2026-11-26 카드형("이게 더 잘 읽힌다" — 시안 C안의 카드): 카드 하나에 문제(x, 흐린 글씨) 한 줄과 해결(체크, 흰 굵은 글씨) 한 줄을 위아래로, 카드 세 장을 쌓는다.
@@ -21,7 +22,7 @@ export default function PairGrid({ pairs, light = false }: { pairs: Pair[]; ligh
       if (!e.isIntersecting) return;
       ul.classList.add("inview");
       io.disconnect();
-    }, { threshold: 0.3 });
+    }, { threshold: inViewThreshold(0.3) });
     io.observe(ul);
     return () => io.disconnect();
   }, []);

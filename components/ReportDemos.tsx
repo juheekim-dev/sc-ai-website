@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { fastMs, inViewThreshold } from "@/lib/motion";
 
 // AI 면접 리포트 02~04 그림(2026-11-27 "리포트 01처럼 나머지도 같은 무드로") — 옛 SVG 도식(motionDiagrams grade·competency·strength) 대신
 // 리포트 01(SummaryDemo)과 같은 판(.ask-demo) 안에 흰 카드. 화면에 보일 때만(.play) 움직이고, 움직임 줄이기 설정이면 완성된 모습 한 장.
@@ -18,7 +19,7 @@ function usePlay(ref: RefObject<HTMLDivElement | null>) {
       el.classList.add("still");
       return;
     }
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("play", e.isIntersecting), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("play", e.isIntersecting), { threshold: inViewThreshold(0.3) });
     io.observe(el);
     return () => io.disconnect();
   }, [ref]);
@@ -135,7 +136,7 @@ export function StrengthDemo() {
       return;
     }
     let run = 0;
-    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
+    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), fastMs(ms)));
     const loop = async (id: number) => {
       try {
         for (;;) {
@@ -158,7 +159,7 @@ export function StrengthDemo() {
         /* 멈춤 */
       }
     };
-    const io = new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) loop(run); }, { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) loop(run); }, { threshold: inViewThreshold(0.3) });
     io.observe(el);
     return () => { run++; io.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -203,7 +204,7 @@ export function ScorecardDemo() {
       return;
     }
     let run = 0;
-    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
+    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), fastMs(ms)));
     const loop = async (id: number) => {
       try {
         for (;;) {
@@ -228,7 +229,7 @@ export function ScorecardDemo() {
         /* 멈춤 */
       }
     };
-    const io = new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) loop(run); else el.classList.remove("play"); }, { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) loop(run); else el.classList.remove("play"); }, { threshold: inViewThreshold(0.3) });
     io.observe(el);
     return () => { run++; io.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
