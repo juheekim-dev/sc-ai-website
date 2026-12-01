@@ -16,7 +16,12 @@ import {
   domainChain, EMAIL_ERROR_MSG, HOW_FOUND_ETC,
 } from "./leadForm";
 
-const DISPOSABLE_DOMAINS = new Set(DISPOSABLE as string[]);
+// 공개 목록에 없지만 실제로 스팸·가짜 리드가 들어온 일회용 메일 도메인 — 직접 관리한다.
+// disposable-domains.json은 sync 스크립트가 통째로 덮어쓰므로 여기 따로 둔다(사례 날짜를 함께 적는다).
+const EXTRA_DISPOSABLE = [
+  "aluminico.com", // 2026-11-30 도입문의 TestName/TestCompany, 010-1234-5679
+];
+const DISPOSABLE_DOMAINS = new Set([...(DISPOSABLE as string[]), ...EXTRA_DISPOSABLE]);
 const FREEMAIL_DOMAINS = new Set(FREEMAIL as string[]);
 
 function domainOf(email: string): string {

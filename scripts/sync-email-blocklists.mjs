@@ -9,6 +9,8 @@
 // ⚠️ 공개 목록은 글로벌 위주라 **국내 제공자가 빠져 있다**(daum.net·kakao.com·nate.com 등
 // 2026-09-13 확인). 국내분은 lib/leadForm.ts 의 PERSONAL_EMAIL_DOMAINS 가 직접 관리하고,
 // 이 목록은 그걸 보완하는 용도다. 둘 중 하나만 믿으면 구멍이 난다.
+// 공개 목록에 없는 일회용 도메인을 직접 막을 때는 JSON이 아니라 lib/leadGuard.ts 의 EXTRA_DISPOSABLE 에 넣는다
+// (이 스크립트가 JSON을 통째로 덮어쓴다).
 import { writeFileSync } from "node:fs";
 
 const SOURCES = [
