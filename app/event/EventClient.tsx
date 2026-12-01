@@ -22,6 +22,8 @@ export default function EventClient({ events }: { events: Row[] }) {
   const [query, setQuery] = useState("");
 
   const showSearch = events.length >= SEARCH_MIN;
+  // 모집 중·예정 행사가 없으면(행사와 행사 사이) 다음 행사 안내 카드를 띄운다
+  const showNext = !events.some((e) => e.status !== "closed");
   const q = query.trim().toLowerCase();
 
   const tabs = useMemo(
@@ -73,7 +75,7 @@ export default function EventClient({ events }: { events: Row[] }) {
             </div>
           )}
 
-          {tabs.length > 1 && (
+          {tabs.length > 2 && ( // '전체' + 상태 두 가지 이상일 때만 — 상태가 하나뿐이면 고를 게 없다
             <div className="blog-filter">
               {tabs.map((t) => (
                 <button
@@ -103,25 +105,37 @@ export default function EventClient({ events }: { events: Row[] }) {
                   &lsquo;{query.trim()}&rsquo; 검색 결과 {filtered.length}건
                 </div>
               )}
-              {/* 행사 한 건 = 요약 한 블록 + 그 행사의 채용 카드.
-                  큰 커버 이미지를 쓰던 카드를 걷어냈다 — 이미지가 없는 동안 자리만 차지하고,
-                  정작 지원자가 알아야 할 "어떤 직군을, 언제까지"가 안 보였다.
-                  공고가 없는 행사는 요약 블록만 나오고, 상세 링크로 넘어간다. */}
-              {/* 목록에는 행사 배너만 둔다. 어떤 직군을 뽑는지는 상세에서 보여준다 —
-                  목록과 상세에 같은 카드를 두 번 두면 들어온 사람이 같은 화면을 두 번 본다.
-                  배너 전체가 상세로 가는 링크다(안에 링크를 또 넣지 않는다). */}
-              {filtered.map((e) => (
-                <article key={e.slug} className="ev-entry">
-                  <Link href={`/event/${e.slug}`} className="ev-banner">
-                    <span className="ev-banner__status">{STATUS_LABEL[e.status]}</span>
-                    <span className="ev-banner__title">{e.title}</span>
-                    <span className="ev-banner__excerpt">{e.excerpt}</span>
-                    <span className="ev-banner__meta">
-                      <span>{e.period}</span>
-                    </span>
+              {/* 2026-12-01 목록형 — 블로그 목록 카드(.post-grid·.post-card)를 그대로 쓴다.
+                  커버는 행사 공유 썸네일(ogImage), 없으면 블로그와 같은 파란 자리표시.
+                  모집 중·예정 행사가 하나도 없으면(행사 사이 기간) 맨 앞에 '다음 행사 준비 중' 안내를 둔다. */}
+              <div className="post-grid">
+                {showNext && activeTab === "전체" && !q && (
+                  <div className="ev-next" role="note">
+                    <i className="fa-solid fa-bullhorn ev-next__icon" aria-hidden="true"></i>
+                    <span className="ev-next__badge">다음 이벤트 준비 중</span>
+                    <h2>다음 AI 면접 이벤트를 준비하고 있어요</h2>
+                    <p>일정이 정해지면 이 페이지에서 가장 먼저 알려드립니다.</p>
+                  </div>
+                )}
+                {filtered.map((e) => (
+                  <Link key={e.slug} href={`/event/${e.slug}`} className={`post-card${e.status === "closed" ? " is-closed" : ""}`}>
+                    {e.ogImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="post-cover" src={e.ogImage} alt="" width={1200} height={630} loading="lazy" />
+                    ) : (
+                      <div className="post-cover ph"><i className="fa-solid fa-gift"></i></div>
+                    )}
+                    <div className="post-body">
+                      <div className="ev-card-top">
+                        <span className={`ev-status ${e.status}`}>{STATUS_LABEL[e.status]}</span>
+                      </div>
+                      <h2>{e.title}</h2>
+                      <p className="post-excerpt">{e.lead || e.excerpt}</p>
+                      <div className="ev-card-meta">{e.period}</div>
+                    </div>
                   </Link>
-                </article>
-              ))}
+                ))}
+              </div>
             </>
           )}
         </div>
