@@ -10,7 +10,7 @@ import SecuritySection from "@/components/SecuritySection";
 import FaqList from "@/components/FaqList";
 import ProductFlow from "@/components/ProductFlow";
 import TypeTabs, { type TypeItem } from "@/components/TypeTabs";
-import { HERO } from "@/lib/products";
+import { HERO, productServiceLd } from "@/lib/products";
 import AskDemo from "@/components/AskDemo";
 import FinalCta from "@/components/FinalCta";
 import { buildPageMetadata } from "@/lib/pageSeo";
@@ -18,6 +18,9 @@ import { buildPageMetadata } from "@/lib/pageSeo";
 export const revalidate = 3600; // ISR 1시간 — 홈과 같은 주기. 분 단위로 줄이지 않는다(ISR Writes 한도, CLAUDE.md '렌더링·캐시')
 
 // ⚠️ title 에는 사이트명을 넣지 않는다 — layout.tsx 의 template("%s · AI면접")이 붙인다.
+// 공유 설명 — 링크드인이 100자 미만이면 경고해서 100자 이상으로(2026-12-01). 사실 근거는 아래 주석의 소개자료.
+const OG_DESC =
+  "AI 면접관이 질문하고 답에 따라 꼬리질문을 이어 갑니다. 채용공고나 이력서로 평가 기준과 질문을 만들고, 5단계 종합 등급·역량별 근거·대면 면접 확인 포인트를 담은 검증 리포트로 정리합니다. 최종 결정은 채용팀이 합니다.";
 const FALLBACK_METADATA: Metadata = {
   title: "AI 면접 솔루션 — 1차 면접은 AI가, 검증 리포트까지",
   description:
@@ -25,10 +28,12 @@ const FALLBACK_METADATA: Metadata = {
   alternates: { canonical: "/ai-interview" },
   openGraph: {
     title: "AI 면접 — 1차 면접, AI가 봅니다",
-    description: "답에 따라 꼬리질문을 이어 가고, 채용팀은 검증 리포트를 보고 만날 사람을 정합니다.",
+    description: OG_DESC,
     url: "/ai-interview",
     images: [{ url: "/og-ai-interview.png", width: 1200, height: 630 }], // 원본 _docs/홈페이지 개편/OG이미지
   },
+  // X(트위터) 카드도 페이지별로 — 없으면 layout.tsx의 홈 카드(og-home)가 나간다(2026-12-01)
+  twitter: { card: "summary_large_image", title: "AI 면접 — 1차 면접, AI가 봅니다", description: OG_DESC, images: ["/og-ai-interview.png"] },
 };
 export function generateMetadata() {
   return buildPageMetadata("/ai-interview", FALLBACK_METADATA);
@@ -87,8 +92,10 @@ const FAQS = [
 const plain = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })),
+  "@graph": [
+    { "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })) },
+    productServiceLd("/ai-interview", OG_DESC), // AI 검색이 제품을 별개 서비스로 알아보게(lib/products.ts)
+  ],
 };
 
 // 섹션 흐름(2026-11-25 정리 — "길다"는 피드백으로 AI 역량검사와 같은 흐름에 맞춤, 13개 → 11개):
