@@ -52,7 +52,7 @@ export async function generateMetadata({
       description,
       url,
       // TODO(포스터 확정 후): 직군별 OG 이미지 2종으로 교체한다
-      images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
+      images: [{ url: "/og-home.png", width: 1200, height: 630 }],
     },
   };
   return buildPageMetadata(url, fallback);

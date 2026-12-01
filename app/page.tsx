@@ -1,10 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./landing.css";
-import HeroParticles from "@/components/HeroParticles";
+import PageHero, { HeroWord } from "@/components/PageHero";
+import ClientLogos from "@/components/ClientLogos";
+import FinalCta from "@/components/FinalCta";
+import IntegritySection from "@/components/IntegritySection";
+import SecuritySection from "@/components/SecuritySection";
+import FaqList from "@/components/FaqList";
+import SoftCta from "@/components/SoftCta";
 import { getFaqs } from "@/lib/faq";
-import { renderBody } from "@/lib/postRender";
+import { PRODUCTS } from "@/lib/products";
+import AskDemo from "@/components/AskDemo";
+import AssistDemo from "@/components/AssistDemo";
+import ProductFlow from "@/components/ProductFlow";
+import PairGrid from "@/components/PairGrid";
+import InView from "@/components/InView";
+import LaunchPopup from "@/components/LaunchPopup";
 import { buildPageMetadata } from "@/lib/pageSeo";
+
+// 04 해결 — 제품 카드. 이름·주소·한 줄 설명·도식 썸네일은 lib/products.ts(GNB·푸터·제품 페이지 끝 안내 카드와 공용), 기능 3개만 여기서 정한다.
+const PRODUCT_POINTS: Record<string, string[]> = {
+  "/ai-interview": ["평가 기준·질문 자동 생성", "답에 따라 꼬리질문", "등급·역량·강약점 리포트"],
+  "/ai-assessment": ["AI 개발 과제 · AI 업무 과제 · 코딩 테스트", "AI 활용 과정과 결과 검증까지 채점", "제출 뒤 AI 인터뷰로 이해도 확인"],
+};
+
+// 09 · 케이스 스터디(2026-11-26) — 블로그에 공개된 도입 사례 두 편. 처음엔 회사명을 빼고 유형으로만 불렀으나,
+// 블로그 썸네일을 넣기로 하면서(사용자 결정) 회사명을 공개하고 카드를 누르면 원문 글로 간다.
+// 썸네일은 블로그 cover를 webp로 줄여 public/cases/에 둔다(next/image 변환 한도를 쓰지 않으려고). 블로그 cover를 바꾸면 여기도 다시 뽑는다.
+// 사실 근거: _docs/홈페이지 개편/케이스스터디_정리.md. 넥슨 케이스에서 슈퍼코더가 공급한 건 AI 면접뿐 — 'AI 활용 역량평가'를 우리 AI 역량검사로 쓰지 않는다.
+// 카드 구성은 라운드HR 고객 사례 카드 참고(11/26 사용자 공유): 썸네일 → 회사명·유형 → 굵은 인용 → 설명 → 해시태그 칩, 두 장 높이를 어긋나게.
+const CASES = [
+  {
+    company: "넥슨",
+    tag: "대기업 · 대량 채용",
+    img: "/cases/nexon.webp",
+    alt: "넥토리얼 for game programmer — NEXON × Supercoder",
+    href: "/blog/coding-test-to-ai-interview",
+    quote: "일하는 방식에 많은 변화가 있는 만큼, 채용 방식 또한 변화가 필요하다고 판단했습니다.",
+    body: "게임 프로그래머 채용형 인턴십 '넥토리얼'에서 코딩테스트를 없애고 1차 검증을 AI 면접으로 바꿨습니다. 서류를 통과한 수천 명이 같은 날 1:1 원격으로 약 50분씩 응시했습니다.",
+    chips: ["코딩테스트 대체", "대규모 원격 면접", "AI 면접"],
+    who: "넥슨 채용팀장",
+    src: "언론 보도(2026-08), 슈퍼코더 발표(2026-09)",
+  },
+  {
+    company: "디피니트",
+    tag: "스타트업 · 경력직 채용",
+    img: "/cases/definite.webp",
+    alt: "디피니트 AI 면접 도입 전후 — 전형 2단계, 채용 기간 3일 이내, 담당자 투입 시간 주 2시간",
+    href: "/blog/ai-interview-case-definite",
+    quote: "지금은 AI 면접 보고 나서 바로 채용 보고까지, 3일도 안 걸리죠.",
+    body: "CTO가 직접 보던 5단계 전형을 AI 면접 → 대면 면접 2단계로 줄여, 2~3주 걸리던 채용이 3일 안에 끝납니다. 채용에 쓰는 시간도 주 20시간에서 2시간이 됐습니다.",
+    chips: ["채용 기간 단축", "면접관 시간 절약", "AI 면접"],
+    who: "디피니트 CTO",
+    src: "고객사 CTO 인터뷰(2026-09), 자체 체감 기준",
+  },
+];
+
+// 03 · 문제 — 통계 네 개를 문제 줄로, 두 제품이 하는 일을 해결 줄로(카드 한 장에 한 쌍). 수치·출처는 옛 통계 카드 그대로. 문장은 한 줄에 들어가게 짧게.
+const PAIRS = [
+  { problem: "기업 84%가 지원자의 거짓·과장을 적발한 적이 있습니다", solution: "AI 면접이 꼬리질문으로 적힌 경험을 확인합니다" },
+  { problem: "인사담당자 59%가 기준 미달 지원자를 통과시킨 적이 있습니다", solution: "모든 지원자를 같은 기준으로 먼저 검증합니다" },
+  { problem: "인사담당자 81%가 잘못 뽑아 후회한 적이 있습니다", solution: "AI 역량검사가 실제 과제로 실무 역량을 확인합니다" },
+  { problem: "채용 1명당 평균 비용은 1,272만원입니다", solution: "면접관은 검증된 핵심 후보만 만납니다" },
+];
 
 // 홈 canonical (중복 색인 방지) — 공통 메타는 layout.tsx. 어드민 SEO 초안(적용 시) 덮어씀.
 const FALLBACK_METADATA: Metadata = { alternates: { canonical: "/" } };
@@ -18,15 +76,6 @@ const plain = (s: string) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\
 // FAQ가 어드민(DB)에서 바뀌면 일정 주기로 자동 반영(ISR). 그 외엔 정적으로 빠르게 서빙.
 export const revalidate = 3600; // ISR 1시간 — FAQ·SEO 등 어드민 저장은 /api/revalidate 가 즉시 반영. 2분이던 주기가 ISR Writes 무료 한도를 넘긴 원인 중 하나(2026-11-18)
 
-// 로고별 시각 크기 보정 — 기준은 NEXON. 보정값 산출 근거는 app/landing.css의 .logo-* 주석 참고
-const LOGOS: { src: string; alt: string; className?: string }[] = [
-  { src: "/logos/nexon.svg", alt: "NEXON" },
-  { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", className: "logo-autoever" },
-  { src: "/logos/woongjin.webp", alt: "Woongjin", className: "logo-woongjin" },
-  { src: "/logos/skonec.webp", alt: "SKONEC entertainment", className: "logo-skonec" },
-  { src: "/logos/markany.webp", alt: "MarkAny", className: "logo-markany" },
-];
-
 export default async function HomePage() {
   const faqs = await getFaqs();
   const JSON_LD = {
@@ -38,8 +87,8 @@ export default async function HomePage() {
         url: "https://www.supercoder.co/",
         logo: "https://www.supercoder.co/apple-touch-icon.png",
         description:
-          "AI 면접으로 지원자를 자동 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
-        sameAs: [],
+          "AI 면접과 AI 역량검사로 지원자를 먼저 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
+        sameAs: ["https://www.linkedin.com/company/74284643/", "https://www.instagram.com/supercoder_kr/", "https://www.youtube.com/@supercoder7974", "https://www.facebook.com/supercoder.kr/"], // 푸터 SNS와 같은 주소(components/SiteFooter.tsx SOCIAL)
       },
       { "@type": "WebSite", name: "AI면접", url: "https://www.supercoder.co/", inLanguage: "ko-KR" },
       // SoftwareApplication 스키마 제거(2026-08-07 SEO 진단): Google 리치 결과가
@@ -58,113 +107,43 @@ export default async function HomePage() {
   };
   return (
     <>
-      {/* 히어로 + 도입사 로고를 하나의 배경(그라데이션·지구본·그레인)으로 연결하는 래퍼 */}
-      <div className="hero-bg" data-nav="dark">
-        <HeroParticles canvasId="hero-particles" targetId="real-word" />
-        {/* SECTION 01 · DECLARATION (히어로) */}
-        <section className="decl" id="hero">
+      {/* AI 역량검사 출시 안내 팝업(2026-11-26) — 홈에서만, 마운트 0.5초 뒤 */}
+      <LaunchPopup />
 
-          <div className="wrap">
-            <div>
-              <h1>
-                <span className="sky">지원자 검증은 </span><span className="hl" id="real-word">AI</span><span className="sky">가,</span><br />
-                <span className="sky">채용 결정은 </span><span className="hl">사람</span><span className="sky">이 더 빠르게</span>
-              </h1>
-              <p>
-                <span style={{ color: "#fff" }}>AI 면접·리포트</span>로 1차 검토를 줄이고,<br />
-                <span style={{ color: "#fff" }}>핵심 후보 판단</span>에 집중하세요.
-              </p>
-              <div className="decl-cta">
-                <Link href="/apply" className="btn btn-blue">무료 상담 신청 <i className="fa-solid fa-arrow-right"></i></Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* SECTION 01 · DECLARATION (히어로) — 다크 배경 래퍼(.hero-bg)까지 PageHero가 그린다 */}
+      <PageHero
+        title={
+          <>
+            <span className="sky">지원자 검증은 </span><HeroWord>AI</HeroWord><span className="sky">가,</span><br />
+            <span className="sky">채용 결정은 </span><span className="hl">사람</span><span className="sky">이 더 빠르게</span>
+          </>
+        }
+        lead={
+          <>
+            <span style={{ color: "#fff" }}>AI 면접·AI 역량검사</span>로 1차 검토를 줄이고,<br />
+            <span style={{ color: "#fff" }}>핵심 후보 판단</span>에 집중하세요.
+          </>
+        }
+      />
 
       {/* SECTION 02 · CLIENTS (도입사 로고 마퀴) */}
-      <div className="herostrip" id="clients">
-        {/* 라벨만 .wrap으로 감싼다 — 마퀴는 화면 끝까지 흘러야 하므로 밖에 둔다 */}
-        <div className="wrap">
-          <p className="hs-label">이미 500개 이상의 기업이 Supercoder와 함께하고 있습니다</p>
-        </div>
-        <div className="marquee">
-          <div className="marquee-track">
-            {Array.from({ length: 6 }).map((_, block) =>
-              // 반복 블록 로고에도 alt를 채운다(SEO 진단 alt 누락 대응) — 중복 낭독은 aria-hidden으로 차단
-              LOGOS.map((l, i) => (
-                <img
-                  key={`${block}-${i}`}
-                  src={l.src}
-                  alt={l.alt}
-                  className={l.className}
-                  aria-hidden={block === 0 ? undefined : true}
-                />
-              ))
-            )}
-          </div>
-        </div>
-      </div>
+      <ClientLogos />
 
-      {/* SECTION 04 · FLOOD */}
-      <section className="flood" id="flood">
+      {/* SECTION 03 · 문제 — 제품 페이지 문제 띠와 같은 구성(가운데 제목 + 문제(x) → 해결(체크) 카드, PairGrid). 바탕은 그대로 연한 하늘색(11/26).
+          옛 통계 카드(84%·59%·81%·1,272만원)는 문제 줄로 옮기고 출처는 아래 한 줄로 */}
+      <section className="band glass" id="flood">
         <div className="wrap">
           <div className="head">
             <h2>AI로 쓴 이력서는 좋아졌는데,<br />지원자의 <span className="blue">실력</span>도 좋아졌을까요?</h2>
             <p className="lead">진짜를 못 거르는 1차 검토는<br />결국 채용 비용과 미스매치로 이어집니다.</p>
           </div>
-          <ul className="flood-stats">
-            <li>
-              <div className="stat"><span className="lbl">지원자 거짓·과장 적발 경험</span><span className="num">84%</span></div>
-              <p className="src">출처: 사람인, 기업 927개사</p>
-            </li>
-            <li>
-              <div className="stat"><span className="lbl">기준 미달도 통과시킨 경험</span><span className="num">59%</span></div>
-              <p className="src">출처: 잡코리아, 인사담당자 794명</p>
-            </li>
-            <li>
-              <div className="stat"><span className="lbl">잘못 뽑아 후회한 경험</span><span className="num">81%</span></div>
-              <p className="src">출처: 사람인, 인사담당자 377명</p>
-            </li>
-            <li>
-              <div className="stat"><span className="lbl">채용 1명당 평균 비용</span><span className="num">1,272<span>만원</span></span></div>
-              <p className="src">출처: 사람인, 기업 499개사</p>
-            </li>
-          </ul>
+          <PairGrid light pairs={PAIRS} />
+          <p className="pair-src">출처: 사람인(기업 927개사 · 인사담당자 377명 · 기업 499개사), 잡코리아(인사담당자 794명)</p>
         </div>
       </section>
 
-      {/* SECTION 03 · VALUE */}
-      <section className="value" id="value">
-        <div className="wrap">
-          <div className="head">
-            <h2>그래서, 사람을 만나기 전에<br /><span className="blue">AI 면접이 먼저 검증</span>합니다</h2>
-            <p className="lead">더 빠르게, 더 효율적으로, 더 일관되게.</p>
-          </div>
-          <div className="value-grid">
-            <div className="valcard">
-              <div className="ic"><i className="fa-solid fa-stopwatch"></i></div>
-              <h3>빠른 속도</h3>
-              <p>수천 명의 지원자를 AI가 동시에 검토해<br />1차 검토 시간을 크게 줄입니다.</p>
-              <span className="metric">1차 검토 시간 ↓</span>
-            </div>
-            <div className="valcard">
-              <div className="ic"><i className="fa-solid fa-coins"></i></div>
-              <h3>비용 절감</h3>
-              <p>초기 검증을 자동화해<br />채용 미스매치 비용을 줄입니다.</p>
-              <span className="metric">채용 미스매치 ↓</span>
-            </div>
-            <div className="valcard">
-              <div className="ic"><i className="fa-solid fa-crosshairs"></i></div>
-              <h3>역량 검증</h3>
-              <p>이력서에 적힌 내용과 실제 응답을 대조해,<br />핵심 역량을 데이터로 확인합니다.</p>
-              <span className="metric">핵심 역량 판단 기준 제공</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 05 · ROLE REVERSAL (깔때기) */}
+      {/* SECTION 04 · 역할(깔때기) — 11/26 "깔때기는 문제 섹션 다음에, 나머지는 살려" — AI가 거르고 사람이 판단한다는 큰 그림을 먼저, 그 뒤 해결(제품 2종)·함께 쓰는 순서.
+          섹션이 하나 늘어 배경 교차가 밀렸다: 깔때기 흰 → 해결 연한 → 함께 쓰는 순서 흰 → 부정행위 연한 → 보안 흰 → 성과·후기 연한 → FAQ 흰 */}
       <section className="role-funnel" id="role">
         <div className="wrap">
           <div className="head">
@@ -172,7 +151,8 @@ export default async function HomePage() {
             <p className="lead">AI가 전체 지원자를 먼저 선별하고, 채용팀은 최종 의사결정에 집중합니다.</p>
           </div>
           <div className="funnel3">
-            <div className="fn-wrap">
+            {/* 화면에 들어오면 위에서부터 한 단씩 내려온다(InView → .inview, 모션은 landing.css .fn-wrap.inview) */}
+            <InView className="fn-wrap">
               <svg className="fn-svg" viewBox="0 48 1140 636" role="img" aria-label="지원자 전체를 AI가 자동 검증·필터링해 핵심 인재 리포트로 좁히고, 최종 판단만 채용팀이 내리는 깔때기">
                 <defs>
                   <linearGradient id="fnGrad" gradientUnits="userSpaceOnUse" x1="540" y1="62" x2="610" y2="496">
@@ -196,164 +176,93 @@ export default async function HomePage() {
               </svg>
               <span className="fn-tag tag-ai"><i className="fa-solid fa-robot"></i> AI</span>
               <span className="fn-tag tag-team"><i className="fa-solid fa-user"></i> 채용팀</span>
-            </div>
+            </InView>
           </div>
         </div>
       </section>
 
-      {/* SECTION 06 · HOW IT WORKS */}
-      <section className="how" id="how">
+      {/* SECTION 05 · 해결 — 제품 2종(연한 블루, 깔때기 뒤). 카드 위 그림은 제품 페이지 '진행 방식'의 움직이는 카드(AskDemo·AssistDemo, 2026-11-26 옛 도식 썸네일에서 바꿈) */}
+      <section className="value" id="products">
         <div className="wrap">
           <div className="head">
-            <h2>핵심 후보 판단에 필요한 내용을<br /><span className="blue">리포트 한 장</span>에 담았습니다</h2>
-            <p className="lead">요약, 등급, 역량, 면접 포인트까지 한눈에 확인하세요.</p>
+            <h2>그래서, 사람을 만나기 전에<br /><span className="blue">AI가 먼저 검증</span>합니다</h2>
+            <p className="lead">AI 면접은 질문으로, AI 역량검사는 실제 과제로 지원자를 확인합니다.<br />채용공고만 등록하면 리포트까지 AI가 진행합니다.</p>
           </div>
-
-          <div className="how-rows">
-            <div className="how-row">
-              <div className="hr-info">
-                <span className="hr-eyebrow">리포트 01</span>
-                <h3>인터뷰 요약</h3>
-                <p>긴 영상을 다시 볼 필요 없이, 대화의 핵심만 자동 <strong>요약</strong>합니다.</p>
+          <div className="value-grid two">
+            {PRODUCTS.map((p) => (
+              <div className="valcard prod" key={p.href}>
+                <div className="prod-shot">{p.href === "/ai-interview" ? <AskDemo /> : <AssistDemo />}</div>
+                <h3>{p.title}{p.isNew && <span className="prod-new">NEW</span>}</h3>
+                <p>{p.desc}</p>
+                <ul className="hr-points">
+                  {PRODUCT_POINTS[p.href].map((t) => <li key={t}>{t}</li>)}
+                </ul>
+                <Link href={p.href} className="prod-link">자세히 보기 <i className="fa-solid fa-arrow-right"></i></Link>
               </div>
-              <div className="hr-media"><img className="hr-img" src="/diagram-interview.webp" alt="인터뷰 요약 도식" width={1080} height={570} loading="lazy" /></div>
-            </div>
-            <div className="how-row">
-              <div className="hr-info">
-                <span className="hr-eyebrow">리포트 02</span>
-                <h3>종합평가</h3>
-                <p>복잡한 점수 대신 <strong>등급</strong>으로, 후보자 판단 기준을 빠르게 확인합니다.</p>
-              </div>
-              <div className="hr-media"><img className="hr-img" src="/diagram-grade.webp" alt="종합 등급 도식" width={1080} height={570} loading="lazy" /></div>
-            </div>
-            <div className="how-row">
-              <div className="hr-info">
-                <span className="hr-eyebrow">리포트 03</span>
-                <h3>역량평가</h3>
-                <p><strong>핵심 역량</strong>의 강점과 약점을 차트로 한눈에 비교합니다.</p>
-              </div>
-              <div className="hr-media"><img className="hr-img" src="/diagram-competency.webp" alt="역량 평가 도식" width={1080} height={570} loading="lazy" /></div>
-            </div>
-            <div className="how-row">
-              <div className="hr-info">
-                <span className="hr-eyebrow">리포트 04</span>
-                <h3>강점·약점 분석</h3>
-                <p><strong>강점과 약점</strong>을 구분해, 대면 면접에서 확인할 포인트까지 짚어줍니다.</p>
-              </div>
-              <div className="hr-media"><img className="hr-img" src="/diagram-strength.webp" alt="강점·약점 분석 도식" width={1080} height={570} loading="lazy" /></div>
-            </div>
-          </div>
-
-          <div className="head" style={{ paddingTop: "clamp(112px,15vw,190px)" }}>
-            <h2>채용공고만 등록하면, 검증 리포트까지<br /><span className="blue">AI가 진행</span>합니다</h2>
-          </div>
-
-          {/* 프로세스(시안2) — 라이트블루 패널 + 3단계 카드. 펄스/페이드업 루프 모션(CSS). */}
-          <div className="flow2">
-            <div className="pstep">
-              <div className="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></div>
-              <span className="pstep-tag">STEP 01</span>
-              <h3>채용공고 등록</h3>
-              <p>공고를 등록하면<br />AI가 직무·요구 역량을 분석합니다.</p>
-            </div>
-            <div className="pstep">
-              <div className="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg></div>
-              <span className="pstep-tag">STEP 02</span>
-              <h3>AI 면접 자동 생성·진행</h3>
-              <p>AI가 평가 기준·질문을 만들고,<br />지원자가 온라인으로 응시합니다.</p>
-            </div>
-            <div className="pstep">
-              <div className="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg></div>
-              <span className="pstep-tag">STEP 03</span>
-              <h3>검증 리포트 수신</h3>
-              <p>AI가 응답을 분석·채점해<br />한 장의 리포트로 정리합니다.</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 07 · PROOF */}
-      <section className="proof2" id="proof">
+      {/* SECTION 06 · 함께 쓰는 순서 — 제품 페이지 끝 안내와 같은 ProductFlow(히어로 화면 썸네일). 깔때기의 큰 그림을 실제 제품 순서로(흰 바탕) */}
+      <section className="band" id="flow">
         <div className="wrap">
-          <div className="head">
-            <h2 className="proof-h2">만 명이 몰려도, 검증된 핵심인재만 <span className="blue">남깁니다</span></h2>
-            <p className="lead">인력은 못 늘리고, 뽑은 사람은 쉽게 나가지 않습니다. 1명을 뽑아도 확실한 핵심인재여야 합니다.</p>
-          </div>
-          <div className="proof-row">
-            <div className="pc2"><div className="vlabel">역량 검증</div><div className="big big-phrase">서류 너머 핵심역량</div><p>지원서 <strong>48.5%</strong>가 AI 작성 의심, 인사담당 <strong>73%</strong>는 진짜를 못 가려냅니다. AI 면접은 핵심역량 기준으로 실제 실력을 검증합니다.</p><p className="psrc">출처: 고용노동부</p></div>
-            <div className="pc2"><div className="vlabel">속도</div><div className="big big-phrase">만 명도 즉시 스크리닝</div><p>사람이 한 명당 10분씩 만 명을 보면 약 <strong>208일</strong>. AI는 동시에 진행해 <strong>당일</strong> 끝나, 검토가 밀려 좋은 후보를 놓치는 일이 없습니다.</p><p className="psrc">출처: 서류 10분 사람인·잡코리아 (208일=추산)</p></div>
-            <div className="pc2"><div className="vlabel">비용 절감</div><div className="big big-phrase">면접관 시간 절약</div><p>핵심역량 미달자를 1차에서 걸러, 현업 면접관은 <strong>검증된 소수</strong>만 만납니다. 가장 비싼 자원인 면접관의 시간을 아낍니다.</p><p className="psrc">현업 면접관 시간 = 가장 비싼 채용 자원</p></div>
-          </div>
-
-          {/* 저관여 오퍼 — 상담(고관여) 전에 소개서로 먼저 검토할 길을 본문 안에 둔다.
-              기존에는 /brochure 링크가 GNB·푸터에만 있어 스크롤 흐름에서 노출되지 않았다. */}
-          <div className="soft-cta">
-            <h3>실제 검증 리포트가 어떻게 나오는지 먼저 확인해보세요</h3>
-            <Link href="/brochure" className="btn btn-blue soft-cta-btn">서비스소개서 받기 <i className="fa-solid fa-arrow-right"></i></Link>
-          </div>
+          <ProductFlow />
         </div>
       </section>
 
-      {/* SECTION 08 · VOICES */}
+      {/* SECTION 07 · 부정행위 감지 (공용, AI 면접 페이지로 연결) — 연한 블루(기본값) */}
+      <IntegritySection withLink />
+
+      {/* SECTION 08 · 보안 (공용) — 흰 바탕(기본값) */}
+      <SecuritySection />
+
+      {/* SECTION 09 · 성과·후기(연한 블루) — 옛 성과(PROOF) 섹션을 합침(2026-11-26). 케이스 카드 두 장(넥슨·디피니트, 블로그 썸네일 + 원문 링크, 11/26 후기 말풍선 3개를 대체)이 위, 성과 카드 두 장(속도·비용)이 아래.
+          성과 카드는 시안 C안(11/26): 긴 설명 대신 그래프(시간 축·도넛) + 한 줄. 시안 https://claude.ai/artifact/Kaktqy6Xv1YVS2MyDzJLuD */}
       <section className="voices" id="voices">
         <div className="wrap">
           <div className="head">
             <h2>채용팀은 이렇게 활용하고 있습니다</h2>
             <p className="lead">반복 검토는 줄이고, <span className="blue" style={{ fontWeight: 700 }}>핵심 후보 판단</span>에 더 많은 시간을 쓰고 있습니다.</p>
           </div>
-          <div className="v-grid">
-            <div className="vc">
-              <div className="bubble">
-                <div className="qm"><i className="fa-solid fa-quote-left"></i></div>
-                <blockquote>“AI 면접으로 1차 면접을 대체해, 개발자들이 본업에 집중하면서도 좋은 인재를 놓치지 않게 됐어요.”</blockquote>
-              </div>
-              <div className="who"><div className="ava">A</div><div><div className="nm">테크기업 채용 총괄</div><div className="ro">개발 직군 채용 담당</div></div></div>
-            </div>
-            <div className="vc">
-              <div className="bubble">
-                <div className="qm"><i className="fa-solid fa-quote-left"></i></div>
-                <blockquote>“표준화된 질문으로 직무 적합성과 의지를 객관적으로 파악할 수 있었습니다.”</blockquote>
-              </div>
-              <div className="who"><div className="ava">B</div><div><div className="nm">국내 금융 플랫폼 채용담당자</div><div className="ro">대규모 채용 운영 담당</div></div></div>
-            </div>
-            <div className="vc">
-              <div className="bubble">
-                <div className="qm"><i className="fa-solid fa-quote-left"></i></div>
-                <blockquote>“AI 면접 리포트 덕분에 후보자의 강점과 우려점을 빠르게 파악할 수 있었습니다.”</blockquote>
-              </div>
-              <div className="who"><div className="ava">C</div><div><div className="nm">국내 모빌리티 IT 기업 채용담당자</div><div className="ro">기술 직군 채용 담당</div></div></div>
-            </div>
+          <div className="case-grid">
+            {CASES.map((c) => (
+              <Link key={c.company} href={c.href} className="case">
+                <span className="case-thumb"><img src={c.img} alt={c.alt} width={1120} height={630} loading="lazy" /></span>
+                <span className="case-txt">
+                  <span className="case-tag"><b>{c.company}</b>{c.tag}</span>
+                  <h3>“{c.quote}”</h3>
+                  <span className="case-body">{c.body}</span>
+                  <span className="case-chips">
+                    {c.chips.map((t) => <span key={t}>#{t}</span>)}
+                  </span>
+                  <span className="case-foot">
+                    <span className="case-who">{c.who}<small>출처: {c.src}</small></span>
+                    <span className="case-more">사례 자세히 보기 <i className="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                  </span>
+                </span>
+              </Link>
+            ))}
           </div>
+
+          {/* 저관여 오퍼 — 상담(고관여) 전에 소개서로 먼저 검토할 길을 본문 안에 둔다(옛 성과 섹션에서 옮김).
+              /brochure 링크가 GNB·푸터에만 있으면 스크롤 흐름에서 노출되지 않는다. */}
+          <SoftCta title="실제 검증 리포트가 어떻게 나오는지 먼저 확인해보세요" href="/brochure" label="서비스소개서 받기" />
         </div>
       </section>
 
-      {/* SECTION 08.5 · FAQ */}
-      <section className="faq" id="faq">
+      {/* SECTION 10 · FAQ (어드민 FAQ, DB) — 홈만 흰 바탕(.faq.white, 제품 페이지 FAQ는 연한 블루 그대로) */}
+      <section className="faq white" id="faq">
         <div className="wrap">
           <div className="head">
             <h2>자주 묻는 질문</h2>
           </div>
-          <div className="faq-list">
-            {faqs.map((f, i) => (
-              <details className="faq-item" key={i} {...(i === 0 ? { open: true } : {})}>
-                <summary>{f.question} <i className="fa-solid fa-plus fq-ic"></i></summary>
-                {/* 답변에 박힌 강제 줄바꿈(<br>)은 제거 — 화면폭에 맞춰 자연스럽게 흐르도록(문단 <p>은 유지) */}
-                <div className="fa-ans" dangerouslySetInnerHTML={{ __html: renderBody(f.answer).replace(/<br\s*\/?>\s*/gi, " ") }} />
-              </details>
-            ))}
-          </div>
+          <FaqList items={faqs} />
         </div>
       </section>
 
-      {/* SECTION 09 · FINAL CTA */}
-      <section className="final" id="final" data-nav="dark">
-        <HeroParticles canvasId="final-particles" targetId="real-cta" />
-        <div className="wrap">
-          <h2>다음 채용은,<br /><span className="real-cta" id="real-cta">AI 면접</span>으로 더 빠르게 시작하세요.</h2>
-          <p>간단한 문의를 남겨주시면, 담당자가 도입 방안을 안내해드립니다.</p>
-          <Link href="/apply" className="btn btn-blue">무료 상담 신청 <i className="fa-solid fa-arrow-right"></i></Link>
-        </div>
-      </section>
+      {/* SECTION 11 · 마지막 CTA — 두 제품을 함께 말하므로 강조어는 'AI'(11/26, 옛 'AI 면접') */}
+      <FinalCta before={<>다음 채용은,<br /></>} word="AI" after="로 더 빠르게 시작하세요." />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
     </>

@@ -124,7 +124,7 @@ export async function POST(req: Request) {
       <div style="text-align:left"><a href="https://www.supercoder.co" style="display:inline-block"><img src="https://www.supercoder.co/supercoder-email-logo.png" alt="Supercoder" width="216" height="30" style="display:block;width:216px;max-width:100%;height:auto;border:0"/></a></div>
       <hr style="border:none;border-top:1px solid #e9edf3;margin:22px 0 0"/>
       <p style="font-size:18px;line-height:1.75;margin:104px 0 0;font-weight:400;color:#2b3450">
-        ${name}님, 안녕하세요.<br/>요청하신 <b style="font-weight:700">AI 면접 서비스 소개서</b> 보내드립니다.
+        ${name}님, 안녕하세요.<br/>요청하신 <b style="font-weight:700">AI 면접 · AI 역량검사 서비스 소개서</b> 보내드립니다.
       </p>
       <p style="margin:64px 0 0">
         <a href="${link}" style="display:inline-block;background:#3b6ef5;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:18px 56px;border-radius:10px">자료 다운로드</a>

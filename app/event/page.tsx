@@ -20,7 +20,7 @@ const FALLBACK_METADATA: Metadata = {
     title: "이벤트 · AI면접 | AI 면접을 직접 해보는 자리",
     description: "슈퍼코더가 여는 AI 면접 이벤트를 모았습니다.",
     url: "/event",
-    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
+    images: [{ url: "/og-home.png", width: 1200, height: 630 }],
   },
 };
 export function generateMetadata() {

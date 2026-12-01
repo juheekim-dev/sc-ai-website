@@ -33,7 +33,7 @@ export async function generateMetadata({
       title: `${e.title} 지원하기`,
       description: e.excerpt,
       url: `/event/${e.slug}/apply`,
-      images: [{ url: "/og-image.png?v=3", width: 1200, height: 630 }],
+      images: [{ url: "/og-home.png", width: 1200, height: 630 }],
     },
   };
   return buildPageMetadata(`/event/${e.slug}/apply`, fallback);

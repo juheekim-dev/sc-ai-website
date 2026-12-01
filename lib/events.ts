@@ -54,7 +54,7 @@ export type EventItem = {
   brandLogo?: { src: string; alt: string; width: number; height: number };
   /**
    * 카톡·커뮤니티 공유 카드(og:image·twitter) 썸네일. 1200×630.
-   * 없으면 사이트 공통 /og-image.png 를 쓴다. 기사와 함께 링크가 퍼지는 행사는
+   * 없으면 사이트 공통 /og-home.png 를 쓴다. 기사와 함께 링크가 퍼지는 행사는
    * 공유 카드가 보도 이미지와 같은 그림이어야 같은 행사로 읽힌다(2026-10-07).
    */
   ogImage?: string;
