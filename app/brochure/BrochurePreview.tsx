@@ -21,20 +21,23 @@ export default function BrochurePreview() {
   return (
     <div className="bpreview">
       <div className="bpreview-stage">
-        <button type="button" className="bpreview-arrow prev" onClick={() => go(-1)} aria-label="이전 페이지">
-          <i className="fa-solid fa-chevron-left"></i>
-        </button>
         {SLIDES.map((s, d) => (
           <img key={s.src} src={s.src} alt={d === i ? s.alt : ""} className={`bpreview-img${d === i ? " on" : ""}`} loading={d === 0 ? "eager" : "lazy"} aria-hidden={d === i ? undefined : true} />
         ))}
-        <button type="button" className="bpreview-arrow next" onClick={() => go(1)} aria-label="다음 페이지">
+      </div>
+      {/* 화살표는 그림 밖(점 줄 양옆) — 그림 위에 두면 표지 제목 등 슬라이드 글자를 가린다(2026-12-01) */}
+      <div className="bpreview-nav">
+        <button type="button" className="bpreview-arrow" onClick={() => go(-1)} aria-label="이전 페이지">
+          <i className="fa-solid fa-chevron-left"></i>
+        </button>
+        <div className="bpreview-dots" role="tablist" aria-label="소개서 페이지">
+          {SLIDES.map((_, d) => (
+            <button key={d} type="button" className={`bpreview-dot${d === i ? " on" : ""}`} onClick={() => setI(d)} aria-label={`${d + 1}페이지 보기`} aria-selected={d === i} role="tab" />
+          ))}
+        </div>
+        <button type="button" className="bpreview-arrow" onClick={() => go(1)} aria-label="다음 페이지">
           <i className="fa-solid fa-chevron-right"></i>
         </button>
-      </div>
-      <div className="bpreview-dots" role="tablist" aria-label="소개서 페이지">
-        {SLIDES.map((_, d) => (
-          <button key={d} type="button" className={`bpreview-dot${d === i ? " on" : ""}`} onClick={() => setI(d)} aria-label={`${d + 1}페이지 보기`} aria-selected={d === i} role="tab" />
-        ))}
       </div>
     </div>
   );
