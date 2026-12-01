@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { STATUS_LABEL, type EventItem, type EventStatus } from "@/lib/events";
+import { STATUS_LABEL, applyRange, type EventItem, type EventStatus } from "@/lib/events";
 
 type Row = EventItem & { status: EventStatus };
 
@@ -105,34 +105,36 @@ export default function EventClient({ events }: { events: Row[] }) {
                   &lsquo;{query.trim()}&rsquo; 검색 결과 {filtered.length}건
                 </div>
               )}
-              {/* 2026-12-01 목록형 — 블로그 목록 카드(.post-grid·.post-card)를 그대로 쓴다.
-                  커버는 행사 공유 썸네일(ogImage), 없으면 블로그와 같은 파란 자리표시.
-                  모집 중·예정 행사가 하나도 없으면(행사 사이 기간) 맨 앞에 '다음 행사 준비 중' 안내를 둔다. */}
-              <div className="post-grid">
+              {/* 2026-12-01 게시판형 목록(시안 A) — 한 줄에 상태 · 이벤트명(+한 줄 소개) · 모집 기간.
+                  행사가 해마다 쌓여도 한 화면에서 훑을 수 있게. 줄 전체가 상세 링크다.
+                  모집 중·예정 행사가 하나도 없으면(행사 사이 기간) 맨 위에 '다음 이벤트 준비 중' 줄을 둔다. */}
+              <div className="ev-board">
+                <div className="ev-board__head" aria-hidden="true">
+                  <span>상태</span>
+                  <span>이벤트</span>
+                  <span>모집 기간</span>
+                  <span></span>
+                </div>
                 {showNext && activeTab === "전체" && !q && (
-                  <div className="ev-next" role="note">
-                    <i className="fa-solid fa-bullhorn ev-next__icon" aria-hidden="true"></i>
-                    <span className="ev-next__badge">다음 이벤트 준비 중</span>
-                    <h2>다음 AI 면접 이벤트를 준비하고 있어요</h2>
-                    <p>일정이 정해지면 이 페이지에서 가장 먼저 알려드립니다.</p>
+                  <div className="ev-board__row is-next">
+                    <span className="ev-status upcoming">준비 중</span>
+                    <div className="ev-board__body">
+                      <h2 className="ev-board__title">다음 AI 면접 이벤트를 준비하고 있어요</h2>
+                      <p className="ev-board__sub">일정이 정해지면 이 페이지에서 가장 먼저 알려드립니다.</p>
+                    </div>
+                    <span className="ev-board__date">—</span>
+                    <span></span>
                   </div>
                 )}
                 {filtered.map((e) => (
-                  <Link key={e.slug} href={`/event/${e.slug}`} className={`post-card${e.status === "closed" ? " is-closed" : ""}`}>
-                    {e.ogImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img className="post-cover" src={e.ogImage} alt="" width={1200} height={630} loading="lazy" />
-                    ) : (
-                      <div className="post-cover ph"><i className="fa-solid fa-gift"></i></div>
-                    )}
-                    <div className="post-body">
-                      <div className="ev-card-top">
-                        <span className={`ev-status ${e.status}`}>{STATUS_LABEL[e.status]}</span>
-                      </div>
-                      <h2>{e.title}</h2>
-                      <p className="post-excerpt">{e.lead || e.excerpt}</p>
-                      <div className="ev-card-meta">{e.period}</div>
+                  <Link key={e.slug} href={`/event/${e.slug}`} className="ev-board__row">
+                    <span className={`ev-status ${e.status}`}>{STATUS_LABEL[e.status]}</span>
+                    <div className="ev-board__body">
+                      <h2 className="ev-board__title">{e.title}</h2>
+                      <p className="ev-board__sub">{e.lead || e.excerpt}</p>
                     </div>
+                    <span className="ev-board__date">{applyRange(e)}</span>
+                    <i className="fa-solid fa-chevron-right ev-board__arrow" aria-hidden="true"></i>
                   </Link>
                 ))}
               </div>

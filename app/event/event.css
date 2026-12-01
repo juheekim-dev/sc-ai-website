@@ -3,32 +3,38 @@
    상세(읽기 폭·타이포·표·태그·하단 CTA)는 app/blog/[id]/post.css 를 그대로 쓴다.
    여기에는 이벤트에만 있는 것만 둔다. */
 
-/* ── /event 목록 — 행사 카드 ─────────────────────────────
-   2026-12-01 목록형으로 전환: 행사가 해마다 쌓이므로 블로그 목록 카드(.post-grid·.post-card, app/blog/blog.css)를
-   그대로 쓴다. 예전엔 커버 이미지가 없어 큰 배너(.ev-banner)를 썼지만, 지금은 행사마다 공유 썸네일(ogImage)이 있어
-   그걸 커버로 쓴다. 여기에는 이벤트에만 있는 상태 뱃지·일정 줄·다음 행사 안내 카드만 둔다. */
-.ev-card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.ev-card-top .post-cat{margin-bottom:0}
-/* 모집 상태 뱃지 — 모집 중만 블루로 채우고, 예정은 옅은 블루, 마감은 회색 */
-.ev-status{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:-.01em}
+/* ── /event 목록 — 게시판형(시안 A, 2026-12-01) ─────────────────
+   공지사항처럼 한 줄에 상태 · 이벤트명(+한 줄 소개) · 모집 기간. 행사가 해마다 쌓여도 한 화면에서 훑는다.
+   (그 전엔 큰 배너 .ev-banner → 블로그 카드형을 거쳤다. 시안은 아티팩트 '이벤트 목록 시안')
+   머리줄은 데스크톱에서만, 모바일은 상태 → 제목·소개 → 기간 순으로 쌓는다. */
+.ev-board{max-width:980px;margin:0 auto}
+.ev-board__head,.ev-board__row{display:grid;grid-template-columns:96px minmax(0,1fr) 180px 20px;gap:20px;align-items:center}
+.ev-board__head{padding:0 16px 12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700;color:var(--slate-2)}
+.ev-board__row{padding:20px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .15s}
+a.ev-board__row:hover{background:var(--soft)}
+a.ev-board__row:hover .ev-board__title{color:var(--blue-d)}
+a.ev-board__row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ev-board__title{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all;transition:color .15s}
+.ev-board__sub{margin-top:4px;font-size:14px;line-height:1.55;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-board__date{font-size:14.5px;font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-board__arrow{font-size:13px;color:var(--slate-2)}
+.ev-board__row.is-next{background:var(--soft)}
+.ev-board__row.is-next .ev-board__title{color:var(--blue-d)}
+/* 모집 상태 뱃지 — 모집 중만 블루로 채우고, 예정·준비 중은 옅은 블루, 마감은 회색 */
+.ev-status{justify-self:start;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
 .ev-status.open{background:var(--blue);color:#fff}
 .ev-status.upcoming{background:var(--soft-2);color:var(--blue-d)}
 .ev-status.closed{background:#EEF0F4;color:var(--slate)}
-.ev-card-meta{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--slate)}
-.ev-card-meta i{font-size:12px;color:var(--slate-2)}
-/* 마감된 행사는 썸네일을 살짝 눌러 '지난 행사'로 읽히게 한다(호버하면 원래대로) */
-.post-card.is-closed .post-cover{filter:grayscale(.35) opacity(.85);transition:filter .2s}
-.post-card.is-closed:hover .post-cover{filter:none}
-
-/* 다음 행사 안내 — 모집 중·예정 행사가 없을 때만 목록 맨 앞에 둔다. 링크가 아니다. */
-.ev-next{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
-  border:1.5px dashed var(--blue-2);border-radius:var(--r);background:var(--soft-2);
-  padding:clamp(28px,3.4vw,40px);min-height:100%}
-.ev-next__badge{font-size:12px;font-weight:700;color:var(--blue-d);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
-.ev-next h2{margin-top:16px;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--ink);word-break:keep-all}
-.ev-next p{margin-top:10px;font-size:14.5px;line-height:1.65;color:var(--slate);word-break:keep-all}
-.ev-next__icon{font-size:28px;color:var(--blue);margin-bottom:4px}
-@media(max-width:760px){ .ev-next{min-height:0} }
+@media(max-width:760px){
+  .ev-board__head{display:none}
+  .ev-board__row{grid-template-columns:minmax(0,1fr) 16px;gap:8px 12px;padding:18px 4px}
+  .ev-board__row>.ev-status{grid-column:1}
+  .ev-board__body,.ev-board__date{grid-column:1}
+  .ev-board__arrow{grid-column:2;grid-row:1 / span 3}
+  .ev-board__sub{white-space:normal}
+  .ev-board__date{font-size:13.5px}
+  .ev-board__row.is-next .ev-board__date{display:none}
+}
 
 /* ── 대문 아래 공고 카드 ──────────────────────────────────
    실제 기업 채용 사이트의 공고 목록과 같은 읽기 순서로 둔다:
