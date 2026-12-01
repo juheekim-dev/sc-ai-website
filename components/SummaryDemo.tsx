@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { fastMs, inViewThreshold } from "@/lib/motion";
 
 // AI 면접 '리포트 01 · 인터뷰 요약' 그림(2026-11-27 "실제 인터뷰 정면 이미지로, 인터뷰 요약도 텍스트가 써지게") — 옛 SVG 도식(motionDiagrams 'interview') 대신.
 // 왼쪽: 면접 영상 카드(실제 정면 사진 integrity-report-front.webp — 감지 리포트와 같은 지원자, REC·재생 막대가 흐른다).
@@ -26,7 +27,7 @@ export default function SummaryDemo() {
       return;
     }
     let run = 0;
-    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
+    const sleep = (ms: number, id: number) => new Promise<void>((res, rej) => setTimeout(() => (id === run ? res() : rej()), fastMs(ms)));
     const loop = async (id: number) => {
       try {
         for (;;) {
@@ -52,7 +53,7 @@ export default function SummaryDemo() {
       run++;
       el.classList.toggle("play", e.isIntersecting);
       if (e.isIntersecting) loop(run);
-    }, { threshold: 0.3 });
+    }, { threshold: inViewThreshold(0.3) });
     io.observe(el);
     return () => {
       run++;

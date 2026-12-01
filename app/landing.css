@@ -1308,3 +1308,35 @@
   .eb-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;background:#fff}
   .eb-card.big img{height:auto;margin-top:auto}
   @media(max-width:760px){.env-bento{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px;max-width:520px;margin-left:auto;margin-right:auto}.eb-card,.eb-card.big{grid-row:auto;display:flex;flex-direction:column;align-items:stretch}.eb-txt,.eb-card.big .eb-txt{padding:22px 22px 14px}.eb-txt h3{font-size:18px}.eb-txt p{font-size:14px}.eb-card img{height:auto}}
+
+  /* ── 모바일 모션 속도(2026-12-01 "모바일에서 모션 때문에 느리다") ──────────────────
+     데스크톱은 11/26 "천천히" 피드백 속도 그대로, 폭 760px 이하에서만 빠르게. JS 데모 쪽은 lib/motion.ts(fastMs·inViewThreshold).
+     길이·지연(longhand)만 바꾼다 — 움직임 줄이기 설정의 animation:none 은 그대로 이긴다. */
+  @media(max-width:760px){
+    /* 문제 → 해결 카드(PairGrid): 마지막 체크까지 4.3초 → 약 1.8초 */
+    .pair-list li,.pair-list .pl-sol{animation-duration:.45s}
+    .pair-list .pl-ck{animation-duration:.3s}
+    .pair-list li:nth-child(1){animation-delay:.05s}
+    .pair-list li:nth-child(1) .pl-sol{animation-delay:.25s}
+    .pair-list li:nth-child(1) .pl-ck{animation-delay:.4s}
+    .pair-list li:nth-child(2){animation-delay:.45s}
+    .pair-list li:nth-child(2) .pl-sol{animation-delay:.65s}
+    .pair-list li:nth-child(2) .pl-ck{animation-delay:.8s}
+    .pair-list li:nth-child(3){animation-delay:.85s}
+    .pair-list li:nth-child(3) .pl-sol{animation-delay:1.05s}
+    .pair-list li:nth-child(3) .pl-ck{animation-delay:1.2s}
+    .pair-list li:nth-child(4){animation-delay:1.25s}
+    .pair-list li:nth-child(4) .pl-sol{animation-delay:1.45s}
+    .pair-list li:nth-child(4) .pl-ck{animation-delay:1.6s}
+    /* 홈 깔때기: 칩까지 약 3.6초 → 약 1.6초 */
+    .fn-svg .seg,.fn-svg .tip,.fn-svg .fl{animation-duration:.6s}
+    .fn-guides,.fn-tag{animation-duration:.45s}
+    .fn-svg path.seg:nth-of-type(1),.fn-svg text:nth-of-type(1){animation-delay:.05s}
+    .fn-svg path.seg:nth-of-type(2),.fn-svg text:nth-of-type(2){animation-delay:.3s}
+    .fn-svg path.seg:nth-of-type(3),.fn-svg text:nth-of-type(3){animation-delay:.55s}
+    .fn-svg .tip,.fn-svg text:nth-of-type(4),.fn-svg text:nth-of-type(5){animation-delay:.8s}
+    .fn-guides,.fn-tag.tag-ai{animation-delay:1.15s}
+    .fn-tag.tag-team{animation-delay:1.25s}
+    /* AI 면접 질문 → 꼬리질문 카드(DemoPanel): 9초 반복 → 6초(꼬리질문이 2.8초 → 1.9초에 나온다) */
+    .ask-demo.play .ad-1,.ask-demo.play .ad-2{animation-duration:6s}
+  }

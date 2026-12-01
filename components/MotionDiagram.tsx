@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { MOTION_SVG, type MotionKey } from "./motionDiagrams";
+import { inViewThreshold } from "@/lib/motion";
 
 // 모션 도식(2026-11-26) — AI 면접 리포트 4종(줄 써짐·원 그래프/막대·육각형 모양 변화·강점·약점 카드 동시 등장)과
 // AI 역량검사 진행 방식 3장(과정 평가 리플레이·AI 인터뷰 대화·평가와 근거). 화면에 들어오면(.play) 반복하고, 그 전에는 첫 장면에서 멈춘다.
@@ -21,7 +22,7 @@ export default function MotionDiagram({ name, label }: { name: MotionKey; label:
       el.classList.add("play");
       el.querySelectorAll("animate").forEach((a) => (a as SVGAnimationElement).beginElement());
       io.disconnect();
-    }, { threshold: 0.35 });
+    }, { threshold: inViewThreshold(0.35) });
     io.observe(el);
     return () => io.disconnect();
   }, []);

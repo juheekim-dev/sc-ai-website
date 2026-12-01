@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { fastMs, inViewThreshold } from "@/lib/motion";
 
 // 유형 탭 그림(2026-11-26) — 이미지 대신 HTML로 그려 글이 써지고 요소가 차례로 나타난다. 모양은 도입 단계 이미지와 같은 창(오른쪽 아래로 넘침,
 // 원본 _docs/홈페이지 개편/도식/캡처가공 type-*). 면접 유형: 채용공고 작성(jd)·이력서(cv) — 흰 창. 과제 유형: AI 개발 과제(dev)·AI 업무 과제(doc)·
@@ -86,8 +87,10 @@ export default function TypeDemo({ kind, label }: { kind: DemoKind; label: strin
     const io = new IntersectionObserver(([e]) => {
       window.clearInterval(timer);
       setMoving(e.isIntersecting);
-      if (e.isIntersecting) timer = window.setInterval(() => setT((v) => (v >= total + HOLD ? 0 : v + 1)), TICK);
-    }, { threshold: 0.4 });
+      // 모바일은 한 글자 간격을 절반으로(fastMs), 다 쓴 뒤 머무는 시간(틱 수)은 두 배로 해 실제로는 같게 둔다(lib/motion.ts)
+      const tick = fastMs(TICK), hold = tick < TICK ? HOLD * 2 : HOLD;
+      if (e.isIntersecting) timer = window.setInterval(() => setT((v) => (v >= total + hold ? 0 : v + 1)), tick);
+    }, { threshold: inViewThreshold(0.4) });
     io.observe(el);
     return () => { io.disconnect(); window.clearInterval(timer); };
   }, [total]);

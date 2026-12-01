@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isMobileMotion } from "@/lib/motion";
 
 /**
  * 홈 히어로·마지막 CTA 바탕 — 로고의 '<>' 모양 가로 띠(2026-11-30 시안 4-B, 예전 유리 물결 FlutedGlassBg 대신).
@@ -74,7 +75,9 @@ export default function ChevronBandsBg({ canvasId, scrim = 0 }: { canvasId: stri
     const uN = gl.getUniformLocation(prog, "n");
     const uScrim = gl.getUniformLocation(prog, "scrim");
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 모바일은 해상도 배율을 1로 — 띠 경계가 부드러운 그림이라 흐려지지 않고, 휴대폰 GPU 부담이 1/4로 준다
+    // (2026-12-01 "모바일에서 모션 때문에 느리다", lib/motion.ts)
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobileMotion() ? 1 : 2);
     const size = () => {
       c.width = Math.round(c.offsetWidth * dpr);
       c.height = Math.round(c.offsetHeight * dpr);
