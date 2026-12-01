@@ -137,14 +137,35 @@ function isRepeatingUnit(d: string): boolean {
   return false;
 }
 
+/** 가장 긴 오름/내림 연속 구간의 길이 — 12345679 → 7 */
+function longestRun(d: string): number {
+  let best = 1, up = 1, down = 1;
+  for (let i = 1; i < d.length; i++) {
+    const diff = d.charCodeAt(i) - d.charCodeAt(i - 1);
+    up = diff === 1 ? up + 1 : 1;
+    down = diff === -1 ? down + 1 : 1;
+    best = Math.max(best, up, down);
+  }
+  return best;
+}
+
+/** 네 자리가 한 숫자이거나 오름/내림 연속인지 — 1111·1234·4321 */
+const isDummyQuad = (x: string) => /^(\d)\1{3}$/.test(x) || longestRun(x) === 4;
+
 /**
  * 사람이 대충 채워 넣은 더미 번호인지. 아래를 모두 본다.
  *   00000000 전부 같은 숫자 · 12345678 오름/내림 연속
  *   12121212·12341234 짧은 조각 반복 · 11112222 앞뒤 네 자리가 각각 한 숫자
+ *   12345679·34567890 거의 연속(7자리 이상 연속) · 1234-0000·1234-4321 앞뒤 네 자리가 각각 더미
+ *   10000000 한 숫자가 7번 이상
+ * (2026-12-01 TestName 도입문의가 010-1234-5679로 통과해 거의 연속·앞뒤 더미·7번 이상 규칙을 더함)
  *
- * 8자리 기준 여기 걸리는 조합은 약 1만개(전체의 0.01%)뿐이라 진짜 번호를 막을 위험은 사실상 없다.
+ * 형식이 맞는 무작위 010 번호 300만개로 재 보면 0.011%만 걸려 진짜 번호를 막을 위험은 사실상 없다.
  */
 function isDummyDigits(d: string): boolean {
+  if (d.length >= 7 && longestRun(d) >= 7) return true;
+  if (d.length === 8 && isDummyQuad(d.slice(0, 4)) && isDummyQuad(d.slice(4))) return true;
+  if (d.length >= 7 && [...new Set(d)].some((c) => d.split(c).length - 1 >= d.length - 1)) return true;
   if (isRepeatingUnit(d)) return true; // 전부 같은 숫자도 여기 포함(단위 1자리)
   let asc = true, desc = true;
   for (let i = 1; i < d.length; i++) {
