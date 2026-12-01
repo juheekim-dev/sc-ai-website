@@ -45,11 +45,7 @@ export default function EventClient({ events }: { events: Row[] }) {
     <>
       <section className="blog-head">
         <div className="wrap">
-          <h1>
-            직접 해보는
-            <br />
-            AI 면접 이벤트
-          </h1>
+          <h1>직접 해보는 AI 면접 이벤트</h1>
           <p className="lead">취업 전에 AI 면접을 실전처럼 겪어 볼 수 있는 자리를 엽니다.</p>
 
           {showSearch && (

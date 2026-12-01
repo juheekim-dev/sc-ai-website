@@ -300,6 +300,10 @@
   .ad-send{flex:none;width:28px;height:28px;border-radius:50%;background:#4a4a4a;color:#1e1e1e;display:grid;place-items:center;font-size:15px;font-weight:800;transition:background .2s,transform .15s}
   .ad-send.ready{background:#fff}
   .ad-send.press{transform:scale(.85)}
+  /* 모바일에서 판 비율(1080:570) 고정을 푼다 — 좁은 폭에선 판 높이가 안쪽 카드보다 낮아져 카드가 위아래로 넘쳐 잘리고
+     판 테두리에 붙어 보였다(2026-12-01 홈 05 제품 카드). 판이 카드 높이만큼 늘어나고 위아래 여백을 갖는다.
+     리포트 그림(.rx)·인터뷰 요약(.sd)은 판 폭 기준(cqw)으로 그려 비율이 필요하므로 제외 */
+  @media(max-width:760px){.ask-demo:not(.rx):not(.sd){aspect-ratio:auto;padding:24px 16px}}
   @media(max-width:560px){.ad-card.chat{height:224px;padding:14px 14px 12px}.ad-card.chat .ad-you,.ad-card.chat .ad-ai,.ad-input{font-size:13px}.ad-card{padding:16px 16px 18px;min-height:0}.ad-orb{width:56px}.ad-row{gap:12px}.ad-card .ad-ask{font-size:14px;padding:10px 13px}.ad-card .ad-follow{padding-left:0;font-size:14px}.ad-card .ad-you{font-size:14px;padding:10px 13px}.ad-card .ad-ai{font-size:14px}}
   @media(prefers-reduced-motion:reduce){.ask-demo .ad-1,.ask-demo .ad-2{opacity:1;animation:none}.ad-head i{animation:none}.ad-dots i,.ad-caret{animation:none}}
   @media(max-width:880px){.phero-grid{grid-template-columns:minmax(0,1fr)}.phero-text{text-align:center}.phero p{margin-left:auto;margin-right:auto}.phero-cta{justify-content:center}.phero-media{max-width:620px;margin:0 auto}}
