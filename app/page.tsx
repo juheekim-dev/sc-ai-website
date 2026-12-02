@@ -27,7 +27,7 @@ const PRODUCT_POINTS: Record<string, string[]> = {
 // 09 · 케이스 스터디(2026-11-26) — 블로그에 공개된 도입 사례 두 편. 처음엔 회사명을 빼고 유형으로만 불렀으나,
 // 블로그 썸네일을 넣기로 하면서(사용자 결정) 회사명을 공개하고 카드를 누르면 원문 글로 간다.
 // 썸네일은 블로그 cover를 webp로 줄여 public/cases/에 둔다(next/image 변환 한도를 쓰지 않으려고). 블로그 cover를 바꾸면 여기도 다시 뽑는다.
-// 사실 근거: _docs/홈페이지 개편/케이스스터디_정리.md. 넥슨 케이스에서 슈퍼코더가 공급한 건 AI 면접뿐 — 'AI 활용 역량평가'를 우리 AI 역량검사로 쓰지 않는다.
+// 사실 근거: _docs/홈페이지 개편/케이스스터디_정리.md. 넥슨 케이스에서 슈퍼코더가 공급한 건 AI 면접뿐이다. 넥슨 전형의 'AI 활용 역량평가'는 우리 제품이 아니다 — 2026-12-02부터 우리 제품 이름도 'AI 활용 역량평가'라 헷갈리기 쉬우니, 넥슨에 이 제품을 공급한 것처럼 쓰지 않는다.
 // 카드 구성은 라운드HR 고객 사례 카드 참고(11/26 사용자 공유): 썸네일 → 회사명·유형 → 굵은 인용 → 설명 → 해시태그 칩, 두 장 높이를 어긋나게.
 const CASES = [
   {
@@ -60,7 +60,7 @@ const CASES = [
 const PAIRS = [
   { problem: "기업 84%가 지원자의 거짓·과장을 적발한 적이 있습니다", solution: "AI 면접이 꼬리질문으로 적힌 경험을 확인합니다" },
   { problem: "인사담당자 59%가 기준 미달 지원자를 통과시킨 적이 있습니다", solution: "모든 지원자를 같은 기준으로 먼저 검증합니다" },
-  { problem: "인사담당자 81%가 잘못 뽑아 후회한 적이 있습니다", solution: "AI 역량검사가 실제 과제로 실무 역량을 확인합니다" },
+  { problem: "인사담당자 81%가 잘못 뽑아 후회한 적이 있습니다", solution: "AI 활용 역량평가가 실제 과제로 실무 역량을 확인합니다" },
   { problem: "채용 1명당 평균 비용은 1,272만원입니다", solution: "면접관은 검증된 핵심 후보만 만납니다" },
 ];
 
@@ -87,7 +87,7 @@ export default async function HomePage() {
         url: "https://www.supercoder.co/",
         logo: "https://www.supercoder.co/apple-touch-icon.png",
         description:
-          "AI 면접과 AI 역량검사로 지원자를 먼저 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
+          "AI 면접과 AI 활용 역량평가로 지원자를 먼저 검증하고 채용팀에 검증된 핵심 인재 리포트를 전달하는 B2B 채용 SaaS",
         sameAs: ["https://www.linkedin.com/company/74284643/", "https://www.instagram.com/supercoder_kr/", "https://www.youtube.com/@supercoder7974", "https://www.facebook.com/supercoder.kr/"], // 푸터 SNS와 같은 주소(components/SiteFooter.tsx SOCIAL)
       },
       { "@type": "WebSite", name: "AI면접", url: "https://www.supercoder.co/", inLanguage: "ko-KR" },
@@ -107,7 +107,7 @@ export default async function HomePage() {
   };
   return (
     <>
-      {/* AI 역량검사 출시 안내 팝업(2026-11-26) — 홈에서만, 마운트 0.5초 뒤 */}
+      {/* AI 활용 역량평가 출시 안내 팝업(2026-11-26) — 홈에서만, 마운트 0.5초 뒤 */}
       <LaunchPopup />
 
       {/* SECTION 01 · DECLARATION (히어로) — 다크 배경 래퍼(.hero-bg)까지 PageHero가 그린다 */}
@@ -120,7 +120,7 @@ export default async function HomePage() {
         }
         lead={
           <>
-            <span style={{ color: "#fff" }}>AI 면접·AI 역량검사</span>로 1차 검토를 줄이고,<br />
+            <span style={{ color: "#fff" }}>AI 면접·AI 활용 역량평가</span>로 1차 검토를 줄이고,<br />
             <span style={{ color: "#fff" }}>핵심 후보 판단</span>에 집중하세요.
           </>
         }
@@ -186,7 +186,7 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="head">
             <h2>그래서, 사람을 만나기 전에<br /><span className="blue">AI가 먼저 검증</span>합니다</h2>
-            <p className="lead">AI 면접은 질문으로, AI 역량검사는 실제 과제로 지원자를 확인합니다.<br />채용공고만 등록하면 리포트까지 AI가 진행합니다.</p>
+            <p className="lead">AI 면접은 질문으로, AI 활용 역량평가는 실제 과제로 지원자를 확인합니다.<br />채용공고만 등록하면 리포트까지 AI가 진행합니다.</p>
           </div>
           <div className="value-grid two">
             {PRODUCTS.map((p) => (

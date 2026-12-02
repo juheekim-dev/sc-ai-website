@@ -15,7 +15,7 @@ import { useEffect, useRef } from "react";
  * - 처음부터 다 그려진 상태로 계속 움직인다(차오르는 등장 모션 없음).
  * 이전 안(블루·보라·남색이 흐르는 아래쪽 빛, 시안 A-1)은 git e64339c·bb9fbfe, 시안은 _docs/홈페이지 개편/홈히어로_플루티드글래스_시안.html.
  *
- * palette로 색을 바꿔 끼운다 — "brand"(기본, 홈 히어로·마지막 CTA) / "assessment"(AI 역량검사 응시 화면 색 — 출시 팝업 LaunchPopup, 11/26).
+ * palette로 색을 바꿔 끼운다 — "brand"(기본, 홈 히어로·마지막 CTA) / "assessment"(AI 활용 역량평가 응시 화면 색 — 출시 팝업 LaunchPopup, 11/26).
  *   assessment: 응시 화면(public/hero-assessment-base.webp, 주 배경 #181818)보다 한 단계 어두운 차콜 #1A1A1A(왼쪽) → #0C0C0C(오른쪽).
  *   처음엔 화면 속 선택 표시 블루 빛을 물결 따라 흘렸으나 11/26 뺐다. 물결·골 모양은 두 팔레트가 같다.
  *
@@ -67,7 +67,7 @@ const hex = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseI
 const PALETTES = {
   // 브랜드 키컬러(로고) — 왼쪽 #3A6FFF, 오른쪽 #2144A5. 아래로 갈수록 아주 조금 밝게
   brand: { c: ["#4A80FF", "#3A6FFF", "#274DB0", "#2144A5", "#000000"], ka: 0 },
-  // AI 역량검사 응시 화면 — 차콜. 11/26 "청록색 안 들어가도 되니 좀 더 어둡게" → 흐르는 빛(선택 표시 블루) 끄고 한 단계 어둡게
+  // AI 활용 역량평가 응시 화면 — 차콜. 11/26 "청록색 안 들어가도 되니 좀 더 어둡게" → 흐르는 빛(선택 표시 블루) 끄고 한 단계 어둡게
   assessment: { c: ["#1A1A1A", "#151515", "#0F0F0F", "#0C0C0C", "#000000"], ka: 0 },
 } as const;
 

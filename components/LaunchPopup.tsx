@@ -5,10 +5,10 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/track";
 
 /**
- * AI 역량검사 출시 안내 팝업(2026-11-26) — 홈(app/page.tsx)에만 마운트한다.
- * 목적은 AI 역량검사 페이지 클릭 유도 하나 — "최대한 짧고 간결하게"(같은 날 사용자). 글은 제목·한 줄·버튼만 둔다.
+ * AI 활용 역량평가 출시 안내 팝업(2026-11-26) — 홈(app/page.tsx)에만 마운트한다.
+ * 목적은 AI 활용 역량평가 페이지 클릭 유도 하나 — "최대한 짧고 간결하게"(같은 날 사용자). 글은 제목·한 줄·버튼만 둔다.
  * 그리팅 팝업 참고(사용자 공유): 왼쪽에 제목·한 줄·버튼·'오늘 하루 보지 않기', 오른쪽에 작은 흰 리포트 카드(누르면 같은 페이지로).
- * 바탕은 AI 역량검사 응시 화면 같은 개발자 화면(11/26 "배너 팝업 배경을 AI 역검 화면같이 개발자 화면으로") — 응시 화면 색(#1E1E1E)의
+ * 바탕은 AI 활용 역량평가 응시 화면 같은 개발자 화면(11/26 "배너 팝업 배경을 AI 역검 화면같이 개발자 화면으로") — 응시 화면 색(#1E1E1E)의
  * 코드 편집기(탭·줄 번호·VS Code 색 코드)를 흐리게 깔고 천천히 위로 흐르게, 왼쪽(글 쪽)은 어둡게 눌러 글이 읽히게. 코드는 일반 예시.
  * 예전 바탕(유리 물결 FlutedGlassBg palette="assessment")은 git 70f9df9.
  * 카드는 HTML로 그린 예시 — 항목 이름은 실제 리포트와 같다(4단계 AI 추천 중 '추천', 평가 항목 4개). 점수·가중치 숫자는 넣지 않는다
@@ -121,11 +121,11 @@ export default function LaunchPopup() {
         </div>
         <div className="lp-text">
           <span className="lp-new">NEW</span>
-          <h2 id="lp-title">AI 역량검사<br />출시</h2>
+          <h2 id="lp-title">AI 활용 역량평가<br />출시</h2>
           <p>AI와 일하는 실력을 실제 과제로 확인하세요.</p>
           <div className="lp-actions">
             <Link href="/ai-assessment" className="btn btn-blue" onClick={go}>
-              AI 역량검사 보기 <i className="fa-solid fa-arrow-right"></i>
+              AI 활용 역량평가 보기 <i className="fa-solid fa-arrow-right"></i>
             </Link>
             <button type="button" className="lp-today" onClick={hideToday}>오늘 하루 보지 않기</button>
           </div>
@@ -134,7 +134,7 @@ export default function LaunchPopup() {
         <Link href="/ai-assessment" className="lp-media" onClick={go} tabIndex={-1} aria-hidden="true">
           <div className="lp-card">
             <div className="lp-card-head">
-              <strong><span className="lp-spark">✦</span>AI 역량검사 리포트</strong>
+              <strong><span className="lp-spark">✦</span>AI 활용 역량평가 리포트</strong>
               <span className="lp-verdict"><span className="lp-spark">✦</span>추천</span>
             </div>
             <ul className="lp-checks">
@@ -144,7 +144,7 @@ export default function LaunchPopup() {
             </ul>
           </div>
         </Link>
-        <button type="button" className="lp-x" aria-label="AI 역량검사 출시 안내 닫기" onClick={close}>
+        <button type="button" className="lp-x" aria-label="AI 활용 역량평가 출시 안내 닫기" onClick={close}>
           <i className="fa-solid fa-xmark"></i>
         </button>
       </div>
