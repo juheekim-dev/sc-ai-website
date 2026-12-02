@@ -170,6 +170,7 @@ export type DailyReport = {
   byDevice: NameCount[];        // deviceCategory × activeUsers
   byCountry: NameCount[];       // country × activeUsers
   topEvents: NameCount[];       // eventName × eventCount
+  clickEvents: NameCount[];     // 사이트가 직접 보내는 클릭 이벤트(CLICK_EVENT_NAMES)만 — 자동 이벤트에 밀리지 않게 따로 조회
   insights: string[];           // 자동 생성 인사이트 문장들
 };
 
@@ -214,6 +215,8 @@ export function fmtDuration(sec: number): string {
 
 // GA4 주요 이벤트(전환)로 취급할 이벤트 이름
 const KEY_EVENT_NAMES = ["apply_lead", "brochure_lead"];
+// 메일 '클릭' 줄에 보여줄 사이트 자체 이벤트(lib/track.ts trackEvent). 리드는 DB 숫자로 따로 본다.
+export const CLICK_EVENT_NAMES = ["login_click", "launch_popup_click", "event_popup_click", "event_banner_click", "share_click"];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const listOf = (r: any): NameCount[] =>
@@ -342,6 +345,20 @@ export async function getDailyReport(): Promise<DailyReport> {
     });
     prevKeyEvents = listOf(dbyEvents).reduce((a, b) => a + b.count, 0);
   } catch { /* 무시 */ }
+
+  let clickEvents: NameCount[] = [];
+  try {
+    const clicks = await runReport({
+      dateRanges: [yday],
+      dimensions: [{ name: "eventName" }],
+      metrics: [{ name: "eventCount" }],
+      dimensionFilter: { filter: { fieldName: "eventName", inListFilter: { values: CLICK_EVENT_NAMES } } },
+      orderBys: [{ metric: { metricName: "eventCount" }, desc: true }],
+    });
+    clickEvents = listOf(clicks);
+  } catch (e) {
+    console.warn("click events fetch failed:", e instanceof Error ? e.message : e);
+  }
 
   const prevSessions = n(dr[2]?.value);
   const prev = {
@@ -504,6 +521,7 @@ export async function getDailyReport(): Promise<DailyReport> {
     byDevice: listOf(devices),
     byCountry: listOf(countries),
     topEvents,
+    clickEvents,
     insights,
   };
 }
