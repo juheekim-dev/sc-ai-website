@@ -29,7 +29,7 @@ export default function BrochurePage() {
     <section className="brochure">
       <div className="wrap">
         <div className="brochure-top">
-          <h1>AI 면접 · AI 활용 역량평가 서비스 소개서 받기</h1>
+          <h1>AI 면접 · AI 활용 역량평가<br />서비스 소개서 받기</h1>
           <p className="brochure-sub">AI 면접의 설계·진행·리포트부터 AI 활용 역량평가의 과제·평가·리포트, 응시 환경 확인과 측정 가능한 ROI까지 한 부에 담았습니다. 정보를 남기면 입력하신 <b>회사 이메일</b>로 바로 보내드립니다.</p>
         </div>
         <div className="brochure-grid">
