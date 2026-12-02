@@ -3,13 +3,13 @@
 import { useState } from "react";
 
 // 소개서 미리보기 캐러셀 — 에이치닷 '소개서 받기'처럼 좌측에 표지·주요 페이지를 넘겨보게.
-// 이미지는 서비스덱(2026-12 AI 면접·AI 역량검사 소개서, 27장)에서 뽑은 public/brochure-preview/*.webp.
+// 이미지는 서비스덱(2026-12 AI 면접·AI 활용 역량평가 소개서, 27장)에서 뽑은 public/brochure-preview/*.webp.
 const SLIDES = [
-  { src: "/brochure-preview/deck-01-cover.webp", alt: "AI 면접 · AI 역량검사 서비스 소개서 표지" },
+  { src: "/brochure-preview/deck-01-cover.webp", alt: "AI 면접 · AI 활용 역량평가 서비스 소개서 표지" },
   { src: "/brochure-preview/deck-02-products.webp", alt: "검증 단계에 맞춘 두 가지 AI 제품" },
   { src: "/brochure-preview/deck-03-flow.webp", alt: "두 제품을 함께 쓰면 대면 면접에는 핵심 후보만 남는 흐름" },
   { src: "/brochure-preview/deck-04-interview-report.webp", alt: "AI 면접 리포트 예시" },
-  { src: "/brochure-preview/deck-05-assessment-report.webp", alt: "AI 역량검사 리포트와 검토 예시" },
+  { src: "/brochure-preview/deck-05-assessment-report.webp", alt: "AI 활용 역량평가 리포트와 검토 예시" },
   { src: "/brochure-preview/deck-06-integrity.webp", alt: "두 제품 공통 응시 환경 확인과 기록" },
 ];
 

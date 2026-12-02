@@ -23,18 +23,18 @@ export const revalidate = 3600; // ISR 1시간 — 홈과 같은 주기. 분 단
 const OG_DESC =
   "지원자가 AI 어시스턴트와 함께 실제 업무 과제를 풉니다. 결과물과 함께 AI에 무엇을 맡기고 어떻게 검증했는지까지 평가하고, 제출 뒤 AI 인터뷰로 이해도를 확인합니다. 개발·비개발 직군 모두 볼 수 있습니다.";
 const FALLBACK_METADATA: Metadata = {
-  title: "AI 역량검사 — AI를 쓰는 실력을 실제 과제로 봅니다",
+  title: "AI 활용 역량평가 — AI를 쓰는 실력을 실제 과제로 봅니다",
   description:
-    "AI 활용 역량을 실제 과제로 평가하는 AI 역량검사. 개발·비개발 직군 모두 AI와 함께 과제를 풀고, 결과물과 함께 AI에 무엇을 맡기고 어떻게 검증했는지까지 평가해 리포트로 정리합니다.",
+    "AI 활용 역량을 실제 과제로 평가하는 AI 활용 역량평가. 개발·비개발 직군 모두 AI와 함께 과제를 풀고, 결과물과 함께 AI에 무엇을 맡기고 어떻게 검증했는지까지 평가해 리포트로 정리합니다.",
   alternates: { canonical: "/ai-assessment" },
   openGraph: {
-    title: "AI 역량검사 — AI를 쓰는 실력, 과제로 봅니다",
+    title: "AI 활용 역량평가 — AI를 쓰는 실력, 과제로 봅니다",
     description: OG_DESC,
     url: "/ai-assessment",
     images: [{ url: "/og-ai-assessment.png", width: 1200, height: 630 }], // 원본 _docs/홈페이지 개편/OG이미지
   },
   // X(트위터) 카드도 페이지별로 — 없으면 layout.tsx의 홈 카드(og-home)가 나간다(2026-12-01)
-  twitter: { card: "summary_large_image", title: "AI 역량검사 — AI를 쓰는 실력, 과제로 봅니다", description: OG_DESC, images: ["/og-ai-assessment.png"] },
+  twitter: { card: "summary_large_image", title: "AI 활용 역량평가 — AI를 쓰는 실력, 과제로 봅니다", description: OG_DESC, images: ["/og-ai-assessment.png"] },
 };
 export function generateMetadata() {
   return buildPageMetadata("/ai-assessment", FALLBACK_METADATA);
@@ -79,8 +79,8 @@ const ENV = [
 // 제품 페이지 FAQ는 코드에 고정한다(어드민 FAQ는 홈 전용).
 const FAQS = [
   {
-    question: "AI 면접과 AI 역량검사는 어떻게 다른가요?",
-    answer: "AI 면접은 AI가 묻고 지원자가 답하며 직무 이해도와 경험을 확인합니다. AI 역량검사는 지원자가 AI와 함께 실제 과제를 풀고, 결과물과 AI를 쓴 과정까지 평가합니다. 따로 써도 되고 함께 써도 됩니다.",
+    question: "AI 면접과 AI 활용 역량평가는 어떻게 다른가요?",
+    answer: "AI 면접은 AI가 묻고 지원자가 답하며 직무 이해도와 경험을 확인합니다. AI 활용 역량평가는 지원자가 AI와 함께 실제 과제를 풀고, 결과물과 AI를 쓴 과정까지 평가합니다. 따로 써도 되고 함께 써도 됩니다.",
   },
   {
     question: "개발자가 아니어도 볼 수 있나요?",
@@ -88,7 +88,7 @@ const FAQS = [
   },
   {
     question: "지원자가 AI를 쓰면 부정행위 아닌가요?",
-    answer: "AI 역량검사는 처음부터 AI를 쓰며 푸는 검사이고, AI를 어떻게 쓰는지를 평가합니다. AI 없이 기본기를 보고 싶다면 코딩 테스트를 고르면 됩니다.",
+    answer: "AI 활용 역량평가는 처음부터 AI를 쓰며 푸는 평가이고, AI를 어떻게 쓰는지를 봅니다. AI 없이 기본기를 보고 싶다면 코딩 테스트를 고르면 됩니다.",
   },
   {
     question: "AI 평가를 그대로 믿어도 되나요?",
@@ -125,7 +125,7 @@ export default function AiAssessmentPage() {
     <>
       {/* 01 · 히어로 */}
       <ProductHero
-        name="AI 역량검사"
+        name="AI 활용 역량평가"
         isNew
         // 11/26 "헤드카피가 너무 길다, 오른쪽 이미지도 강력해서 텍스트를 줄여야" — 시안 A안 + 한 줄 설명(옛: 'AI와 함께 일하는 실력을, 실제 과제로 확인합니다' + 두 줄 설명)
         title={<>AI를 쓰는 실력,<br /><span className="blue">과제</span>로 봅니다</>}
@@ -238,7 +238,7 @@ export default function AiAssessmentPage() {
         </div>
       </section>
 
-      {/* 06 · 응시 환경 — AI 역량검사는 기본으로 켜져 있다(AI 면접의 부정행위 감지 섹션과 달리 프로젝트별 선택이 아님) */}
+      {/* 06 · 응시 환경 — AI 활용 역량평가는 기본으로 켜져 있다(AI 면접의 부정행위 감지 섹션과 달리 프로젝트별 선택이 아님) */}
       <section className="band soft" id="environment">
         <div className="wrap">
           <div className="head">
@@ -272,7 +272,7 @@ export default function AiAssessmentPage() {
         </div>
       </section>
 
-      {/* 09 · 다른 제품 안내 — 함께 쓰는 순서(ProductFlow, 11/26 시안 1안 + 연결 2안). 권장 순서 예시: AI 면접으로 1차 검증 → AI 역량검사로 실무 확인 → 대면 면접 */}
+      {/* 09 · 다른 제품 안내 — 함께 쓰는 순서(ProductFlow, 11/26 시안 1안 + 연결 2안). 권장 순서 예시: AI 면접으로 1차 검증 → AI 활용 역량평가로 실무 확인 → 대면 면접 */}
       <section className="band" id="next">
         <div className="wrap">
           <ProductFlow current="/ai-assessment" />

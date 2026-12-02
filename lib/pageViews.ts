@@ -36,7 +36,7 @@ const SERIES_DAYS = 14;
 const STATIC_NAMES: Record<string, string> = {
   "/": "홈",
   "/ai-interview": "AI 면접",
-  "/ai-assessment": "AI 역량검사",
+  "/ai-assessment": "AI 활용 역량평가",
   "/apply": "도입 문의",
   "/brochure": "서비스소개서",
   "/blog": "블로그 목록",

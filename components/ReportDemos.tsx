@@ -182,7 +182,7 @@ export function StrengthDemo() {
   );
 }
 
-// ── AI 역량검사 '평가와 리포트' 그림(2026-11-27 "여기도 가짜 텍스트가 써지는 모션") — 옛 SVG 도식(motionDiagrams 'scorecard') 대신.
+// ── AI 활용 역량평가 '평가와 리포트' 그림(2026-11-27 "여기도 가짜 텍스트가 써지는 모션") — 옛 SVG 도식(motionDiagrams 'scorecard') 대신.
 // 응시 화면 색(#1E1E1E) 창 안에 왼쪽 AI 추천 원 그래프('추천' — 4단계 중 하나), 오른쪽 흰 카드 '항목별 점수와 근거':
 // 실제 평가 항목 이름 + 막대가 차오르고, 항목마다 근거 한 줄이 한 글자씩 써진다. 근거는 예시(AI 어시스턴트 카드의 파일 1·2·3 비교 과제와 같은 장면). 점수 숫자는 넣지 않는다.
 const SC = [
@@ -235,9 +235,9 @@ export function ScorecardDemo() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <div className="ask-demo rx sc" ref={ref} role="img" aria-label={`AI 역량검사 리포트 예시: AI 추천 '추천', 항목별 점수와 근거 — ${SC.map((x) => `${x.name}: ${x.why}`).join(" / ")}`}>
+    <div className="ask-demo rx sc" ref={ref} role="img" aria-label={`AI 활용 역량평가 리포트 예시: AI 추천 '추천', 항목별 점수와 근거 — ${SC.map((x) => `${x.name}: ${x.why}`).join(" / ")}`}>
       <div className="sc-win" aria-hidden="true">
-        <div className="sc-bar"><i></i><i></i><i></i><b>AI 역량검사 리포트</b></div>
+        <div className="sc-bar"><i></i><i></i><i></i><b>AI 활용 역량평가 리포트</b></div>
         <div className="sc-body">
           <div className="rg-ring sc-ring">
             <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" className="rg-bg" /><circle cx="60" cy="60" r="50" className="rg-fg" pathLength={100} /></svg>
