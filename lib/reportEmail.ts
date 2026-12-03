@@ -189,17 +189,17 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
   const preheader = headline;
 
   // ── 조각들 ──
-  const kpi = (label: string, value: string, unit: string, sub: string, on: boolean) => `
-    <td width="33%" valign="top" style="padding:0 6px 0 0;border-top:3px solid ${on ? C.blue : "#FFFFFF"}">
+  const kpi = (label: string, value: string, unit: string, sub: string, on: boolean, width: number) => `
+    <td width="${width}%" valign="top" style="padding:0 6px 0 0;border-top:3px solid ${on ? C.blue : "#FFFFFF"}">
       <div style="padding-top:12px;font-size:13px;color:${on ? C.blue : C.ink2}">${label}</div>
       <div style="font-size:24px;line-height:1.25;font-weight:400;color:${C.ink};margin-top:2px">${value}<span style="font-size:13px;color:${C.ink2};margin-left:2px">${unit}</span></div>
-      <div style="font-size:12px;color:${C.muted};margin-top:2px">${sub || "&nbsp;"}</div>
+      <div style="font-size:12px;color:${C.muted};margin-top:2px;white-space:nowrap">${sub || "&nbsp;"}</div>
     </td>`;
 
   const kpiRow = `<table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr>
-      ${kpi(visitorsFromVercel ? "방문자" : "방문자(GA4)", num(visitors), "명", dVisitors !== null ? `${deltaHtml(dVisitors)} 전일` : "", false)}
-      ${kpi("페이지 조회", num(views), "회", dViews !== null ? `${deltaHtml(dViews)} 전일` : "", sv.available)}
-      ${kpi("리드", leads.available ? num(leads.total) : "—", "건", leads.available ? `문의 ${leads.apply} · 소개서 ${leads.brochure}` : "집계 실패", false)}
+      ${kpi(visitorsFromVercel ? "방문자" : "방문자(GA4)", num(visitors), "명", dVisitors !== null ? `${deltaHtml(dVisitors)} 전일` : "", false, 30)}
+      ${kpi("페이지 조회", num(views), "회", dViews !== null ? `${deltaHtml(dViews)} 전일` : "", sv.available, 32)}
+      ${kpi("리드", leads.available ? num(leads.total) : "—", "건", leads.available ? `문의 ${leads.apply} · 소개서 ${leads.brochure}` : "집계 실패", false, 38)}
     </tr></table>`;
 
   // 추이: 그림에는 선만, 제목·평균·최고값·날짜(처음·가운데·어제)는 메일 글자로
@@ -211,9 +211,8 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
     const dateCell = (i: number, align: string) =>
       `<td${align ? ` align="${align}"` : ""} style="font-size:11.5px;color:${C.muted}">${dayParts(ser[i].date).md}</td>`;
     chart = `<div style="border-top:1px solid ${C.line};margin-top:14px;padding-top:12px">
-        <table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr>
-          <td style="font-size:12px;font-weight:600;color:${C.muted}">최근 14일 페이지 조회</td>
-          <td align="right" style="font-size:12px;color:${C.muted}">${right}</td></tr></table>
+        <div style="font-size:12px;font-weight:600;color:${C.muted}">최근 14일 페이지 조회</div>
+        <div style="font-size:12px;color:${C.muted};margin-top:2px">${right}</div>
         <img src="${opts.site}/api/report-chart?v=${ser.map((x) => x.count).join(",")}&amp;end=${s.dateLabel}" width="516" alt="최근 14일 페이지 조회: ${ser[0].count}회에서 어제 ${ser[ser.length - 1].count}회, 최고 ${peak.count}회" style="display:block;width:100%;max-width:516px;height:auto;border:0;margin-top:10px">
         <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="margin-top:6px"><tr>
           ${dateCell(0, "")}${dateCell(Math.floor((ser.length - 1) / 2), "center")}${dateCell(ser.length - 1, "right")}</tr></table>
@@ -245,7 +244,7 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
     const body = rows
       .map((r) => {
         const p = Math.round((r.count / sum) * 100);
-        return `<tr><td style="padding:10px 0 0;font-size:13px;color:${C.ink}">${esc(clip(r.name, 28))}</td>
+        return `<tr><td style="padding:10px 0 0;font-size:13px;color:${C.ink}">${esc(clip(r.name, 22))}</td>
             <td align="right" style="padding:10px 0 0 8px;font-size:13px;color:${C.ink};white-space:nowrap">${num(r.count)}<span style="font-size:12px;color:${C.muted};margin-left:6px">${p}%</span></td></tr>
           <tr><td colspan="2" style="padding:6px 0 0">
             <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="background:${C.track}"><tr><td>
@@ -270,19 +269,22 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
     ${sectionTitle("무엇을 봤나")}${rank(["페이지", "조회"], pages, sv.available ? sv.total : s.pageViews)}`;
 
   // ── 한 줄 요약 ──
-  const sep = `<span style="color:#B5BECF;padding:0 6px">·</span>`;
+  const sep = ` <span style="color:#B5BECF;padding:0 2px">·</span> `;
+  const chip = (t: string) => `<span style="white-space:nowrap">${t}</span>`;
   const facts: [string, string][] = [];
   if (s.activeUsers > 0) {
     const newPct = Math.round((s.newUsers / s.activeUsers) * 100);
     const topCountry = share(s.byCountry)[0];
     facts.push([
       "방문자",
-      `신규 ${newPct}%${sep}재방문 ${100 - newPct}%` +
-        (topCountry ? `${sep}${esc(COUNTRY_NAMES[topCountry.name] ?? topCountry.name)} ${topCountry.pct}%` : ""),
+      [`신규 ${newPct}%`, `재방문 ${100 - newPct}%`, topCountry ? `${esc(COUNTRY_NAMES[topCountry.name] ?? topCountry.name)} ${topCountry.pct}%` : ""]
+        .filter(Boolean)
+        .map(chip)
+        .join(sep),
     ]);
   }
   const devices = share(s.byDevice).slice(0, 3);
-  if (devices.length) facts.push(["기기", devices.map((d) => `${DEVICE_NAMES[d.name] ?? esc(d.name)} ${d.pct}%`).join(sep)]);
+  if (devices.length) facts.push(["기기", devices.map((d) => chip(`${DEVICE_NAMES[d.name] ?? esc(d.name)} ${d.pct}%`)).join(sep)]);
   // 참여 지표: GA4가 아침 8시까지 어제치를 확정하지 못하면 그제 확정값을 날짜를 밝혀 쓴다(2026-08-26 결정 유지)
   const engFallback = s.engagementPending && s.prev.sessions > 0;
   const stay = engFallback
@@ -293,7 +295,7 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
   facts.push(["머문 시간", stay]);
   facts.push([
     "클릭",
-    s.clickEvents.length ? s.clickEvents.map((e) => `${CLICK_NAMES[e.name] ?? esc(e.name)} ${num(e.count)}`).join(sep) : "없음",
+    s.clickEvents.length ? s.clickEvents.map((e) => chip(`${CLICK_NAMES[e.name] ?? esc(e.name)} ${num(e.count)}`)).join(sep) : "없음",
   ]);
   const factRows = facts
     .map(
@@ -329,7 +331,7 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
 <body style="margin:0;padding:0;background:${C.ground}">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.ground}">${esc(preheader)}</div>
   <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="background:${C.ground}"><tr><td align="center" style="padding:24px 12px">
-  <table width="600" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid ${C.line};border-radius:14px;font-family:${FONT};color:${C.ink}">
+  <table width="600" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid ${C.line};border-radius:14px;font-family:${FONT};color:${C.ink};word-break:keep-all">
     <tr><td style="background:${C.head};padding:18px 22px 20px;border-radius:14px 14px 0 0">
       <div style="font-size:12.5px;font-weight:600;color:#9FB3D9">Supercoder · 일일 애널리틱스</div>
       <div style="font-size:13px;color:#C9D6EE;margin-top:2px">${dayParts(s.dateLabel).d.getUTCFullYear()}년 ${md.replace("/", "월 ")}일(${dow}) · www.supercoder.co</div>
