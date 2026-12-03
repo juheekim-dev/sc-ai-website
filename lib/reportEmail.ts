@@ -10,6 +10,11 @@ import { captureRate, fmtDuration, type DailyReport, type NameCount } from "@/li
 //
 // 메일 프로그램 호환: 레이아웃은 표(table) + 인라인 스타일만. SVG·flex·외부 CSS를 쓰지 않는다.
 // 굵기는 600까지만(볼드는 한글 획이 뭉친다), 큰 숫자는 400.
+//
+// 모바일 정리(2026-12-03, 시안 _docs/애널리틱스/일일애널리틱스_모바일_레이아웃_시안.html):
+//   숫자 3개는 3칸 그대로 두되 24px·보조 줄 한 줄, 추이 그림은 선만 그리고 제목·평균·최고값·날짜는
+//   메일 글자로(그림 속 글자는 휴대폰에서 6px쯤으로 줄어 숫자와 크기가 따로 놀았다).
+//   유입 경로·많이 본 페이지는 2열 → 1열로 쌓고 숫자 옆에 전체 대비 비율(%)을 붙인다.
 
 const C = {
   ink: "#141C2E",
@@ -21,6 +26,7 @@ const C = {
   blueD: "#2144A5",
   head: "#0B1830",
   red: "#C62828",
+  track: "#EDF1F9",
 };
 const FONT = `Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif`;
 
@@ -184,29 +190,38 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
 
   // ── 조각들 ──
   const kpi = (label: string, value: string, unit: string, sub: string, on: boolean) => `
-    <td width="33%" valign="top" style="padding:0 8px 0 0;border-top:3px solid ${on ? C.blue : "#FFFFFF"}">
+    <td width="33%" valign="top" style="padding:0 6px 0 0;border-top:3px solid ${on ? C.blue : "#FFFFFF"}">
       <div style="padding-top:12px;font-size:13px;color:${on ? C.blue : C.ink2}">${label}</div>
-      <div style="font-size:30px;line-height:1.2;font-weight:400;color:${C.ink};margin-top:4px;letter-spacing:-0.3px">${value}<span style="font-size:15px;color:${C.ink2};margin-left:2px">${unit}</span></div>
+      <div style="font-size:24px;line-height:1.25;font-weight:400;color:${C.ink};margin-top:2px">${value}<span style="font-size:13px;color:${C.ink2};margin-left:2px">${unit}</span></div>
       <div style="font-size:12px;color:${C.muted};margin-top:2px">${sub || "&nbsp;"}</div>
     </td>`;
 
-  const viewsSub = [dViews !== null ? `${deltaHtml(dViews)} 전일` : "", ratio !== null ? `평균 ${ratio.toFixed(1)}배` : ""]
-    .filter(Boolean)
-    .join(" · ");
   const kpiRow = `<table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr>
       ${kpi(visitorsFromVercel ? "방문자" : "방문자(GA4)", num(visitors), "명", dVisitors !== null ? `${deltaHtml(dVisitors)} 전일` : "", false)}
-      ${kpi("페이지 조회", num(views), "회", viewsSub, sv.available)}
-      ${kpi("리드", leads.available ? num(leads.total) : "—", "건", leads.available ? `도입 문의 ${leads.apply} · 소개서 ${leads.brochure}` : "집계 실패", false)}
+      ${kpi("페이지 조회", num(views), "회", dViews !== null ? `${deltaHtml(dViews)} 전일` : "", sv.available)}
+      ${kpi("리드", leads.available ? num(leads.total) : "—", "건", leads.available ? `문의 ${leads.apply} · 소개서 ${leads.brochure}` : "집계 실패", false)}
     </tr></table>`;
 
-  const chart =
-    sv.available && sv.series.length >= 2
-      ? `<img src="${opts.site}/api/report-chart?v=${sv.series.map((x) => x.count).join(",")}&amp;end=${s.dateLabel}" width="516" alt="최근 14일 페이지 조회: ${sv.series[0].count}회에서 어제 ${sv.series[sv.series.length - 1].count}회" style="display:block;width:100%;max-width:516px;height:auto;border:0;margin-top:14px">
-         <div style="font-size:11.5px;color:${C.muted};margin-top:4px">최근 14일 페이지 조회 · 서버 집계(차단과 무관)</div>`
-      : "";
+  // 추이: 그림에는 선만, 제목·평균·최고값·날짜(처음·가운데·어제)는 메일 글자로
+  let chart = "";
+  if (sv.available && sv.series.length >= 2) {
+    const ser = sv.series;
+    const peak = ser.reduce((a, b) => (b.count > a.count ? b : a));
+    const right = [ratio !== null ? `7일 평균의 ${ratio.toFixed(1)}배` : "", `최고 ${num(peak.count)}`].filter(Boolean).join(" · ");
+    const dateCell = (i: number, align: string) =>
+      `<td${align ? ` align="${align}"` : ""} style="font-size:11.5px;color:${C.muted}">${dayParts(ser[i].date).md}</td>`;
+    chart = `<div style="border-top:1px solid ${C.line};margin-top:14px;padding-top:12px">
+        <table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr>
+          <td style="font-size:12px;font-weight:600;color:${C.muted}">최근 14일 페이지 조회</td>
+          <td align="right" style="font-size:12px;color:${C.muted}">${right}</td></tr></table>
+        <img src="${opts.site}/api/report-chart?v=${ser.map((x) => x.count).join(",")}&amp;end=${s.dateLabel}" width="516" alt="최근 14일 페이지 조회: ${ser[0].count}회에서 어제 ${ser[ser.length - 1].count}회, 최고 ${peak.count}회" style="display:block;width:100%;max-width:516px;height:auto;border:0;margin-top:10px">
+        <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="margin-top:6px"><tr>
+          ${dateCell(0, "")}${dateCell(Math.floor((ser.length - 1) / 2), "center")}${dateCell(ser.length - 1, "right")}</tr></table>
+      </div>`;
+  }
 
   const overview = `<table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="border:1px solid ${C.line};border-radius:12px">
-      <tr><td style="padding:4px 16px 12px">${kpiRow}${chart}</td></tr></table>`;
+      <tr><td style="padding:4px 16px 14px">${kpiRow}${chart}</td></tr></table>`;
 
   const sectionTitle = (t: string) => `<div style="font-size:12px;font-weight:600;color:${C.muted};margin:0 0 8px">${t}</div>`;
 
@@ -221,18 +236,21 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
         .join("")
     : `<tr><td style="padding:10px 0;border-top:1px solid ${C.line};border-bottom:1px solid ${C.line};font-size:13.5px;color:${C.ink2}">특이사항 없습니다.${dataOk ? " 데이터도 정상적으로 집계됐습니다." : ""}</td></tr>`;
 
-  const rank = (head: [string, string], rows: { name: string; count: number }[]) => {
+  // 순위 목록: 이름 · 숫자 + 전체 대비 비율, 아래 막대는 회색 바탕 위에 비율 길이로
+  const rank = (head: [string, string], rows: { name: string; count: number }[], total: number) => {
     if (!rows.length) {
       return `<div style="font-size:13px;color:${C.muted};padding:10px 0;border-top:1px solid ${C.line}">어제 데이터 없음</div>`;
     }
-    const max = Math.max(...rows.map((r) => r.count), 1);
+    const sum = Math.max(total, rows.reduce((a, r) => a + r.count, 0), 1);
     const body = rows
       .map((r) => {
-        const w = Math.max(2, Math.round((r.count / max) * 60));
-        return `<tr><td style="padding:9px 0 0;font-size:13px;color:${C.ink}">${esc(clip(r.name, 18))}</td>
-            <td align="right" style="padding:9px 0 0;font-size:13px;color:${C.ink}">${num(r.count)}</td></tr>
-          <tr><td colspan="2" style="padding:5px 0 0;border-bottom:1px solid ${C.line}">
-            <table width="${w}%" cellspacing="0" cellpadding="0" role="presentation"><tr><td style="height:3px;line-height:3px;font-size:0;background:${C.blue}">&nbsp;</td></tr></table>
+        const p = Math.round((r.count / sum) * 100);
+        return `<tr><td style="padding:10px 0 0;font-size:13px;color:${C.ink}">${esc(clip(r.name, 28))}</td>
+            <td align="right" style="padding:10px 0 0 8px;font-size:13px;color:${C.ink};white-space:nowrap">${num(r.count)}<span style="font-size:12px;color:${C.muted};margin-left:6px">${p}%</span></td></tr>
+          <tr><td colspan="2" style="padding:6px 0 0">
+            <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="background:${C.track}"><tr><td>
+              <table width="${Math.max(2, p)}%" cellspacing="0" cellpadding="0" role="presentation"><tr><td style="height:4px;line-height:4px;font-size:0;background:${C.blue}">&nbsp;</td></tr></table>
+            </td></tr></table>
           </td></tr>`;
       })
       .join("");
@@ -246,10 +264,10 @@ export function renderDailyEmail(s: DailyReport, opts: { site: string }): Report
   const pages = sv.available
     ? sv.top.map((p) => ({ name: p.label ?? p.name, count: p.count }))
     : s.topPages; // 서버 집계를 못 읽은 날만 GA4 페이지 제목으로
-  const lists = `<table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr>
-      <td width="50%" valign="top" style="padding-right:10px">${sectionTitle("어디서 왔나")}${rank(["유입 경로", "방문"], channels)}</td>
-      <td width="50%" valign="top" style="padding-left:10px">${sectionTitle("무엇을 봤나")}${rank(["페이지", "조회"], pages)}</td>
-    </tr></table>`;
+  // 비율의 분모: 유입 경로는 어제 GA4 세션 전체(5위 밖 포함), 페이지는 어제 전체 조회
+  const lists = `${sectionTitle("어디서 왔나")}${rank(["유입 경로", "방문"], channels, s.sessions)}
+    <div style="height:22px;line-height:22px;font-size:0">&nbsp;</div>
+    ${sectionTitle("무엇을 봤나")}${rank(["페이지", "조회"], pages, sv.available ? sv.total : s.pageViews)}`;
 
   // ── 한 줄 요약 ──
   const sep = `<span style="color:#B5BECF;padding:0 6px">·</span>`;
