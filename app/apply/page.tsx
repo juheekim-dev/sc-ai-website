@@ -26,13 +26,15 @@ export function generateMetadata() {
 
 // 로고별 시각 크기 보정 — 기준은 NEXON. 보정 배수는 app/globals.css의 --logo-* 주석 참고
 // nexon.svg·hyundai-autoever.svg·paymint.webp는 배경이 투명해 랜딩(흰 배경)·이 페이지(-t 세트) 양쪽에 같은 파일을 쓴다
-const APPLY_LOGOS: { src: string; alt: string; className?: string }[] = [
-  { src: "/logos/nexon.svg", alt: "NEXON" },
-  { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", className: "logo-autoever" },
-  { src: "/logos/woongjin-t.webp", alt: "Woongjin", className: "logo-woongjin" },
-  { src: "/logos/skonec-t.webp", alt: "SKONEC entertainment", className: "logo-skonec" },
-  { src: "/logos/markany-t.webp", alt: "MarkAny", className: "logo-markany" },
-  { src: "/logos/paymint.webp", alt: "paymint", className: "logo-paymint" },
+// w·h = 파일 원본 크기(SVG는 viewBox). 이미지가 오기 전에도 가로 폭이 정해지게 width·height로 넘긴다 —
+// 크기 없이 시작하면 아이폰이 로고 폭 0으로 마퀴 이동 거리를 잡아 첫 방문 때 로고 줄이 비었다(12/9)
+const APPLY_LOGOS: { src: string; alt: string; w: number; h: number; className?: string }[] = [
+  { src: "/logos/nexon.svg", alt: "NEXON", w: 238, h: 76 },
+  { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", w: 971, h: 285, className: "logo-autoever" },
+  { src: "/logos/woongjin-t.webp", alt: "Woongjin", w: 225, h: 128, className: "logo-woongjin" },
+  { src: "/logos/skonec-t.webp", alt: "SKONEC entertainment", w: 284, h: 88, className: "logo-skonec" },
+  { src: "/logos/markany-t.webp", alt: "MarkAny", w: 216, h: 78, className: "logo-markany" },
+  { src: "/logos/paymint.webp", alt: "paymint", w: 480, h: 106, className: "logo-paymint" },
 ];
 
 // 신뢰 로고 마퀴 — 데스크톱(인트로 안)·모바일(폼 아래) 두 곳에서 재사용
@@ -42,19 +44,16 @@ function ApplyPartners() {
       <p className="apply-partners-label">이미 500개 이상의 기업이 Supercoder와 함께하고 있습니다</p>
       <div className="apply-marquee">
         <div className="apply-marquee-track">
-          {/* 2세트 — 한 세트(897px)가 마퀴 칸(최대 540px)보다 넓어 -50% 이동에 2세트면 이음매 없이 돈다.
-              6세트(5,380px)일 땐 아이폰(WebKit)이 너무 긴 움직이는 띠를 그리지 못해 로고 줄이 통째로 비었다(12/9) */}
-          {Array.from({ length: 2 }).map((_, b) =>
-            APPLY_LOGOS.map((l, i) => (
-              <img
-                key={`${b}-${i}`}
-                src={l.src}
-                alt={b === 0 ? l.alt : ""}
-                className={l.className}
-                aria-hidden={b === 0 ? undefined : true}
-              />
-            ))
-          )}
+          {/* 세트마다 따로 움직인다(.apply-marquee-set) — 긴 띠 하나를 통째로 움직이면 아이폰(WebKit)이 띠를 조각(타일)으로
+              나눠 그리다 일부를 빠뜨려 로고 줄이 비었다(12/9). 한 세트(약 880px)는 조각으로 나뉘지 않는 크기.
+              2세트 — 한 세트가 마퀴 칸(최대 540px)보다 넓어 2세트면 이음매 없이 돈다 */}
+          {Array.from({ length: 2 }).map((_, b) => (
+            <div key={b} className="apply-marquee-set" aria-hidden={b === 0 ? undefined : true}>
+              {APPLY_LOGOS.map((l, i) => (
+                <img key={i} src={l.src} alt={b === 0 ? l.alt : ""} width={l.w} height={l.h} className={l.className} />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </>
