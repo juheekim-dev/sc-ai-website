@@ -47,11 +47,11 @@ export const metadata: Metadata = {
     description: "AI 면접과 AI 활용 역량평가로 지원자를 먼저 검증하고, 채용팀은 핵심 후보만 만납니다.",
     images: [{ url: "/og-home.png", width: 1200, height: 630 }], // 공유 썸네일 — 원본 _docs/홈페이지 개편/OG이미지(og.html·make.sh)
   },
+  // twitter는 카드 종류만 둔다 — 제목·설명·이미지를 여기 고정하면 twitter를 따로 정하지 않은 페이지(블로그 글 등 54곳)가
+  // 전부 이 사이트 기본 문구를 물려받아, twitter:title을 쓰는 검색엔진에 모든 글이 같은 제목으로 보였다(2026-12-09).
+  // 비워 두면 Next.js가 각 페이지의 openGraph 제목·설명·이미지로 채운다.
   twitter: {
     card: "summary_large_image",
-    title: "AI 면접·AI 활용 역량평가로 검증된 인재만 만나세요 · AI면접",
-    description: "AI 면접과 AI 활용 역량평가로 지원자를 먼저 검증하고, 채용팀은 핵심 후보만 만납니다.",
-    images: ["/og-home.png"],
   },
 };
 
