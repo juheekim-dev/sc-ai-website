@@ -324,7 +324,8 @@
   /* --logo-h = 기준 로고(NEXON) 높이. 나머지 로고는 globals.css의 보정 배수를 곱해 따라온다. */
   /* 98s — 로고가 4→5개로 늘어 한 세트 폭이 881→1083px(×1.23)가 됐다. 흐르는 속도를 그대로 두려고 80s에서 같은 비율로 늘림 */
   /* 120s — 페이민트 추가(12/9)로 한 세트 폭이 1072→1310px(×1.222). 흐르는 속도를 그대로 두려고 98s에서 같은 비율로 늘림 */
-  .marquee-track{display:flex;align-items:center;width:max-content;animation:hs-scroll 120s linear infinite;--logo-h:48px}
+  /* 80s — 6세트→4세트로 줄여(12/9, 아이폰 렌더 문제) -50% 이동 거리가 3세트→2세트. 같은 속도를 위해 120s의 2/3 */
+  .marquee-track{display:flex;align-items:center;width:max-content;animation:hs-scroll 80s linear infinite;--logo-h:48px}
   /* 각 로고에 동일한 우측 여백 → 두 세트 폭이 정확히 같아 -50% 이동 시 이음매 없음 */
   /* mix-blend-mode:multiply → PNG 로고의 흰 배경을 밝은 배경 위에서 투명처럼 제거 */
   .marquee-track img{flex:0 0 auto;margin-right:64px;max-width:none;max-height:var(--logo-h);width:auto;height:auto;object-fit:contain;display:block;mix-blend-mode:multiply}

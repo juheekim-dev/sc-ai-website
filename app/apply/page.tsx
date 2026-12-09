@@ -42,7 +42,9 @@ function ApplyPartners() {
       <p className="apply-partners-label">이미 500개 이상의 기업이 Supercoder와 함께하고 있습니다</p>
       <div className="apply-marquee">
         <div className="apply-marquee-track">
-          {Array.from({ length: 6 }).map((_, b) =>
+          {/* 2세트 — 한 세트(897px)가 마퀴 칸(최대 540px)보다 넓어 -50% 이동에 2세트면 이음매 없이 돈다.
+              6세트(5,380px)일 땐 아이폰(WebKit)이 너무 긴 움직이는 띠를 그리지 못해 로고 줄이 통째로 비었다(12/9) */}
+          {Array.from({ length: 2 }).map((_, b) =>
             APPLY_LOGOS.map((l, i) => (
               <img
                 key={`${b}-${i}`}

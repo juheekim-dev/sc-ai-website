@@ -28,7 +28,8 @@
      랜딩 herostrip과 같은 규칙이고 기준 높이만 이 스트립 크기(34px)에 맞췄다. */
   /* 44s — 로고가 4→5개로 늘어 한 세트 폭이 603→740px(×1.23)가 됐다. 흐르는 속도를 그대로 두려고 36s에서 같은 비율로 늘림 */
   /* 54s — 페이민트 추가(12/9)로 한 세트 폭이 734→897px(×1.222)가 됐다. 같은 이유로 44s에서 늘림 */
-  .apply-marquee-track{display:flex;align-items:center;width:max-content;animation:apply-scroll 54s linear infinite;--logo-h:34px}
+  /* 18s — 아이폰에서 로고 줄이 비던 문제로 6세트→2세트로 줄였다(12/9). -50% 이동 거리가 3세트→1세트가 돼 같은 속도를 위해 54s의 1/3 */
+  .apply-marquee-track{display:flex;align-items:center;width:max-content;animation:apply-scroll 18s linear infinite;--logo-h:34px}
   .apply-marquee-track img{flex:0 0 auto;margin-right:40px;max-width:none;max-height:var(--logo-h);width:auto;height:auto;object-fit:contain}
   .apply-marquee-track img.logo-woongjin{max-height:calc(var(--logo-h) * var(--logo-woongjin))}
   .apply-marquee-track img.logo-skonec{max-height:calc(var(--logo-h) * var(--logo-skonec))}
