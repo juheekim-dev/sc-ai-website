@@ -6,6 +6,7 @@ const LOGOS: { src: string; alt: string; className?: string }[] = [
   { src: "/logos/woongjin.webp", alt: "Woongjin", className: "logo-woongjin" },
   { src: "/logos/skonec.webp", alt: "SKONEC entertainment", className: "logo-skonec" },
   { src: "/logos/markany.webp", alt: "MarkAny", className: "logo-markany" },
+  { src: "/logos/paymint.webp", alt: "paymint", className: "logo-paymint" },
 ];
 
 export default function ClientLogos() {
