@@ -18,7 +18,9 @@ export default function ClientLogos() {
       </div>
       <div className="marquee">
         <div className="marquee-track">
-          {Array.from({ length: 6 }).map((_, block) =>
+          {/* 4세트 — 데스크톱 한 세트(1,310px)×2가 넓은 화면(2,620px)까지 덮는다. 6세트(모바일 약 5,200px)는
+              아이폰(WebKit)이 너무 긴 움직이는 띠를 그리지 못할 수 있어 줄였다(12/9, 도입 문의 마퀴에서 로고 줄이 통째로 빔) */}
+          {Array.from({ length: 4 }).map((_, block) =>
             // 반복 블록 로고에도 alt를 채운다(SEO 진단 alt 누락 대응) — 중복 낭독은 aria-hidden으로 차단
             LOGOS.map((l, i) => (
               <img
