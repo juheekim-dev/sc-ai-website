@@ -42,19 +42,16 @@ function ApplyPartners() {
       <p className="apply-partners-label">이미 500개 이상의 기업이 Supercoder와 함께하고 있습니다</p>
       <div className="apply-marquee">
         <div className="apply-marquee-track">
-          {/* 2세트 — 한 세트(897px)가 마퀴 칸(최대 540px)보다 넓어 -50% 이동에 2세트면 이음매 없이 돈다.
-              6세트(5,380px)일 땐 아이폰(WebKit)이 너무 긴 움직이는 띠를 그리지 못해 로고 줄이 통째로 비었다(12/9) */}
-          {Array.from({ length: 2 }).map((_, b) =>
-            APPLY_LOGOS.map((l, i) => (
-              <img
-                key={`${b}-${i}`}
-                src={l.src}
-                alt={b === 0 ? l.alt : ""}
-                className={l.className}
-                aria-hidden={b === 0 ? undefined : true}
-              />
-            ))
-          )}
+          {/* 세트마다 따로 움직인다(.apply-marquee-set) — 긴 띠 하나를 통째로 움직이면 아이폰(WebKit)이 띠를 조각(타일)으로
+              나눠 그리다 일부를 빠뜨려 로고 줄이 비었다(12/9). 한 세트(약 880px)는 조각으로 나뉘지 않는 크기.
+              2세트 — 한 세트가 마퀴 칸(최대 540px)보다 넓어 2세트면 이음매 없이 돈다 */}
+          {Array.from({ length: 2 }).map((_, b) => (
+            <div key={b} className="apply-marquee-set" aria-hidden={b === 0 ? undefined : true}>
+              {APPLY_LOGOS.map((l, i) => (
+                <img key={i} src={l.src} alt={b === 0 ? l.alt : ""} className={l.className} />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </>

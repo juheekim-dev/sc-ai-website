@@ -18,20 +18,17 @@ export default function ClientLogos() {
       </div>
       <div className="marquee">
         <div className="marquee-track">
-          {/* 4세트 — 데스크톱 한 세트(1,310px)×2가 넓은 화면(2,620px)까지 덮는다. 6세트(모바일 약 5,200px)는
-              아이폰(WebKit)이 너무 긴 움직이는 띠를 그리지 못할 수 있어 줄였다(12/9, 도입 문의 마퀴에서 로고 줄이 통째로 빔) */}
-          {Array.from({ length: 4 }).map((_, block) =>
+          {/* 세트마다 따로 움직인다(.marquee-set) — 긴 띠 하나를 통째로 움직이면 아이폰(WebKit)이 띠를 조각(타일)으로
+              나눠 그리다 일부를 빠뜨려 로고 줄이 비었다(12/9, 도입 문의 마퀴). 모바일 한 세트(약 870px)는 조각으로 나뉘지 않는 크기.
+              3세트 — 데스크톱 한 세트(1,310px)×2가 넓은 화면(2,620px)까지 덮는다 */}
+          {Array.from({ length: 3 }).map((_, block) => (
             // 반복 블록 로고에도 alt를 채운다(SEO 진단 alt 누락 대응) — 중복 낭독은 aria-hidden으로 차단
-            LOGOS.map((l, i) => (
-              <img
-                key={`${block}-${i}`}
-                src={l.src}
-                alt={l.alt}
-                className={l.className}
-                aria-hidden={block === 0 ? undefined : true}
-              />
-            ))
-          )}
+            <div key={block} className="marquee-set" aria-hidden={block === 0 ? undefined : true}>
+              {LOGOS.map((l, i) => (
+                <img key={i} src={l.src} alt={l.alt} className={l.className} />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>
