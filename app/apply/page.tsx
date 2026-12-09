@@ -26,13 +26,15 @@ export function generateMetadata() {
 
 // 로고별 시각 크기 보정 — 기준은 NEXON. 보정 배수는 app/globals.css의 --logo-* 주석 참고
 // nexon.svg·hyundai-autoever.svg·paymint.webp는 배경이 투명해 랜딩(흰 배경)·이 페이지(-t 세트) 양쪽에 같은 파일을 쓴다
-const APPLY_LOGOS: { src: string; alt: string; className?: string }[] = [
-  { src: "/logos/nexon.svg", alt: "NEXON" },
-  { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", className: "logo-autoever" },
-  { src: "/logos/woongjin-t.webp", alt: "Woongjin", className: "logo-woongjin" },
-  { src: "/logos/skonec-t.webp", alt: "SKONEC entertainment", className: "logo-skonec" },
-  { src: "/logos/markany-t.webp", alt: "MarkAny", className: "logo-markany" },
-  { src: "/logos/paymint.webp", alt: "paymint", className: "logo-paymint" },
+// w·h = 파일 원본 크기(SVG는 viewBox). 이미지가 오기 전에도 가로 폭이 정해지게 width·height로 넘긴다 —
+// 크기 없이 시작하면 아이폰이 로고 폭 0으로 마퀴 이동 거리를 잡아 첫 방문 때 로고 줄이 비었다(12/9)
+const APPLY_LOGOS: { src: string; alt: string; w: number; h: number; className?: string }[] = [
+  { src: "/logos/nexon.svg", alt: "NEXON", w: 238, h: 76 },
+  { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", w: 971, h: 285, className: "logo-autoever" },
+  { src: "/logos/woongjin-t.webp", alt: "Woongjin", w: 225, h: 128, className: "logo-woongjin" },
+  { src: "/logos/skonec-t.webp", alt: "SKONEC entertainment", w: 284, h: 88, className: "logo-skonec" },
+  { src: "/logos/markany-t.webp", alt: "MarkAny", w: 216, h: 78, className: "logo-markany" },
+  { src: "/logos/paymint.webp", alt: "paymint", w: 480, h: 106, className: "logo-paymint" },
 ];
 
 // 신뢰 로고 마퀴 — 데스크톱(인트로 안)·모바일(폼 아래) 두 곳에서 재사용
@@ -48,7 +50,7 @@ function ApplyPartners() {
           {Array.from({ length: 2 }).map((_, b) => (
             <div key={b} className="apply-marquee-set" aria-hidden={b === 0 ? undefined : true}>
               {APPLY_LOGOS.map((l, i) => (
-                <img key={i} src={l.src} alt={b === 0 ? l.alt : ""} className={l.className} />
+                <img key={i} src={l.src} alt={b === 0 ? l.alt : ""} width={l.w} height={l.h} className={l.className} />
               ))}
             </div>
           ))}
