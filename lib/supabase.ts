@@ -93,6 +93,26 @@ export type Update = {
   publish_date?: string | null; // 배포일(직접 지정, YYYY-MM-DD)
 };
 
+// 전자공고(notices) 타입 — 어드민 등록 + /notice 게시판(푸터 '전자공고'). 테이블·RLS·버킷은 supabase/notices-setup.sql
+export type Notice = {
+  id: number;
+  created_at: string;
+  updated_at?: string | null;
+  title: string;
+  notice_name?: string | null;  // 공고명
+  base_date?: string | null;    // 기준일(YYYY-MM-DD). 없는 공고는 NULL
+  body: string;                 // 일반 텍스트 — 줄바꿈 하나가 문단 하나
+  file_path?: string | null;    // notices 버킷 안 경로
+  file_name?: string | null;    // 내려받을 때 파일 이름
+  file_size?: number | null;    // 바이트
+  published: boolean;
+  published_at?: string | null; // 게시 일시 — 비공개→공개로 바뀐 순간(DB 트리거가 찍는다)
+};
+
+// 전자공고 목록(/notice)용 — 본문은 싣지 않는다(POST_LIST_COLUMNS 와 같은 이유)
+export const NOTICE_LIST_COLUMNS = "id,title,published_at,file_path";
+export type NoticeListItem = Pick<Notice, "id" | "title" | "published_at" | "file_path">;
+
 // FAQ 타입 (어드민 관리 + 랜딩 노출)
 export type Faq = {
   id: string;
