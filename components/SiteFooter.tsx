@@ -32,6 +32,9 @@ const FOOT_COLS = [
       { href: "/privacy", label: "개인정보처리방침" },
       { href: "/terms", label: "기업용 서비스 이용약관" },
       { href: "/terms-applicant", label: "지원자용 서비스 이용약관" },
+      // 회사 공고(상법) 게시판 — 고객용이 아니라 GNB엔 없고 여기만(2026-12-10, 시안 A안).
+      // 시행령 제6조: 공고는 홈페이지 첫 화면에서 쉽게 찾을 수 있어야 해 모든 페이지 푸터에 둔다.
+      { href: "/notice", label: "전자공고" },
     ],
   },
 ];

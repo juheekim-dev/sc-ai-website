@@ -24,6 +24,7 @@ Supercoder AI 웹사이트 — **AIVIEW** 제품 랜딩 + 블로그/도입문의
   - `app/blog/` — 블로그 목록. `page.tsx`(서버, Supabase에서 published 글 SSR) + `BlogClient.tsx`(클라이언트, 카테고리 필터).
   - `app/blog/[id]/` — 블로그 상세. 서버 컴포넌트, `generateMetadata`로 글별 OG. 본문은 `lib/postRender.ts`(간이 마크다운)로 렌더.
   - `app/admin/` — 블로그 관리. `page.tsx`(noindex) + `AdminClient.tsx`(**Supabase Auth 로그인 게이트** + CRUD).
+  - `app/notice/` — 전자공고(회사 공고, 상법 제289조, 2026-12-10). 고객용이 아니라 GNB엔 없고 푸터 '약관·정책'에만 링크(시행령 제6조: 첫 화면에서 쉽게 찾을 수 있게 — 모든 페이지 푸터). `page.tsx`(목록, ISR 3600) + `[id]/page.tsx`(공고 보기, `/notice/<번호>`, ISR 86400) + `NoticeArticle`(어드민 미리보기와 공용)·`NoticeTable`. 약관 페이지 틀 `.legal`을 그대로 쓰고 `notice.css`만 더한다. noindex. 등록·PDF 첨부·공개는 어드민 '전자공고' 탭(`app/admin/NoticesManager.tsx`). **공고기간이 끝나도 지우거나 내리지 않는다**(기간 이후에도 누구나 열람할 수 있어야 함, 상법 제289조 제4항). 조회 오류를 빈 목록·404로 그리지 않고 던진다 — ISR이 그 화면을 캐시하면 공고가 사라진 것처럼 보이므로(`lib/notice.ts`).
   - `app/privacy`, `app/terms`, `app/terms-applicant` — 법적 페이지(서버). `app/not-found.tsx` — 404.
 - **공유 디자인 토큰·컴포넌트 CSS는 `app/globals.css` (SSOT).** `:root` 변수(`--blue`,`--ink`,`--soft`,`--r`,`--shadow` 등)·버튼(`.btn*`)·`.eyebrow`·GNB(`header`/`nav`)·푸터(`footer`)·모달(`.bro-*`)·챗봇(`.cbot*`)·법적 페이지(`.legal`)가 모두 여기. 루트 `layout.tsx`에서 1회 import. **공유 컴포넌트를 바꿀 땐 `app/globals.css`만 고치면 전 페이지가 함께 바뀐다.**
 - **페이지 고유 CSS는 라우트 폴더에 co-located** (`app/landing.css`, `app/apply/apply.css`, `app/blog/blog.css`, `app/blog/[id]/post.css`, `app/admin/admin.css`). 해당 page에서 import. 클래스는 전역 스코프(원본 정적 사이트와 동일 동작).
@@ -55,6 +56,7 @@ Supercoder AI 웹사이트 — **AIVIEW** 제품 랜딩 + 블로그/도입문의
   - `subscribers` — 뉴스레터(예비). anon 불가.
   - ⚠️ 리드 폼을 클라이언트에서 직접 insert 하도록 만들면 **RLS에 막혀 조용히 실패**한다(옛 ApplyForm이 이 상태였다). 새 리드 경로는 반드시 서버 라우트를 거친다 — 스팸 검증(`lib/leadGuard.ts`)도 거기에만 있다.
   - `posts` — 블로그. anon `select` 허용(공개 읽기). **`insert`/`update`/`delete`는 `authenticated` + `admins` 테이블에 이메일이 있는 관리자만**(RLS). → admin 페이지는 **Supabase Auth 로그인 필수**. (anon 키만으로는 쓰기 불가.)
+  - `notices` — 전자공고. anon은 `published=true`만 읽기, 쓰기는 admins(`is_admin()`). 게시 일시 `published_at`은 트리거(`notices_stamp`)가 비공개→공개로 바뀌는 순간 DB 시각으로 찍는다(게시 증명, 상법 제289조 제5항). 첨부 PDF는 storage `notices` 버킷(공개 읽기·무작위 경로·목록 조회 정책 없음 → 비공개 글의 파일은 주소를 모르면 못 연다). SQL `supabase/notices-setup.sql`.
   - `admins` — 관리자 이메일 목록. authenticated self-select.
 - **신규 관리자 추가:** Supabase Auth에 사용자(이메일+비밀번호) 생성 + `admins`에 같은 이메일 INSERT(대시보드/MCP).
 

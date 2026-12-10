@@ -1,0 +1,62 @@
+/* 전자공고(/notice) — 약관 페이지 틀(.legal, app/globals.css)을 그대로 쓰고 목록 표·공고 정보 표만 더한다.
+   시안(2026-12-10): _docs/전자공고/전자공고_게시판_시안.html (아티팩트 '전자공고 게시판 시안').
+   .legal a(파랑·밑줄)·.legal th(굵게)·.legal p(아래 여백)보다 앞서도록 전부 .notice 아래에 둔다. */
+
+.legal.notice h1{font-weight:600;line-height:1.3;text-wrap:balance}
+.notice .nt-dot{margin:0 7px;color:var(--line)}
+
+/* ── 목록 ── */
+.notice .nt-list{width:100%;margin:0;border-collapse:collapse;font-size:15px}
+.notice .nt-list th{padding:11px 12px;background:var(--soft);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--slate-2);font-size:13px;font-weight:600;text-align:center;white-space:nowrap}
+.notice .nt-list th.t-title{text-align:left}
+.notice .nt-list td{padding:19px 12px;border:0;border-bottom:1px solid var(--line);color:var(--slate);text-align:center;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notice .nt-list td.t-title{text-align:left;white-space:normal}
+.notice .nt-list .t-no{width:68px}
+.notice .nt-list .t-date{width:120px}
+.notice .nt-list td.t-title a{color:var(--ink);font-size:15.5px;font-weight:500;text-decoration:none}
+.notice .nt-list td.t-title a:hover{color:var(--blue-d);text-decoration:underline;text-underline-offset:3px}
+.notice .nt-clip{margin-left:8px;color:var(--slate-2);font-size:13px}
+.notice .nt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice .nt-empty{margin:0;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--slate-2);text-align:center}
+
+/* ── 공고 보기 ── */
+.notice .nt-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;color:var(--slate);font-size:14px;font-weight:600;text-decoration:none}
+.notice .nt-back:hover{color:var(--blue-d)}
+.notice .nt-back i{font-size:13px}
+.notice .nt-body p{margin:0;color:var(--slate);font-size:15px;line-height:1.75}
+.notice .nt-body p+p{margin-top:6px}
+/* 공고 정보 표 — 본문의 '아래와 같이 공고합니다'에 이어지는 공고명·기준일·첨부파일 */
+.notice .nt-info{width:100%;margin:28px 0 0;border-collapse:collapse;font-size:14.5px}
+.notice .legal-head+.nt-info{margin-top:0}
+.notice .nt-info th,.notice .nt-info td{padding:13px 16px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.notice .nt-info th{width:128px;background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}
+.notice .nt-info td{color:var(--slate)}
+.notice .nt-file{display:inline-flex;align-items:center;gap:7px;color:var(--blue-d);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.notice .nt-file:hover{color:var(--blue)}
+.notice .nt-file i{font-size:15px}
+.notice .nt-size{margin-left:8px;color:var(--slate-2);font-size:13px}
+.notice .nt-dl{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--slate);font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none;vertical-align:middle}
+.notice .nt-dl:hover{border-color:var(--blue-2);color:var(--blue-d)}
+.notice .nt-foot{display:flex;justify-content:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.notice .nt-list-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.notice .nt-list-btn:hover{border-color:var(--blue-2);color:var(--blue-d)}
+
+/* 어드민 미리보기(app/admin) — 모달 안이라 페이지 여백 없이 */
+.legal.notice.nt-preview{max-width:none;padding:0}
+
+@media(max-width:560px){
+  .legal.notice{padding:56px 20px 64px}
+  .legal.notice.nt-preview{padding:0}
+  /* 목록은 표 대신 한 줄씩 — 제목 아래 게시일 */
+  .notice .nt-list thead{display:none}
+  .notice .nt-list,.notice .nt-list tbody,.notice .nt-list tr,.notice .nt-list td{display:block;width:auto}
+  .notice .nt-list tbody{border-top:1px solid var(--line)}
+  .notice .nt-list tr{padding:16px 2px;border-bottom:1px solid var(--line)}
+  .notice .nt-list td{padding:0;border:0;text-align:left}
+  .notice .nt-list td.t-no{display:none}
+  .notice .nt-list td.t-date{margin-top:6px;color:var(--slate-2);font-size:13px}
+  .notice .nt-info th{width:82px;padding:12px}
+  .notice .nt-info td{padding:12px}
+  .notice .nt-size{margin-left:6px}
+  .notice .nt-dl{display:flex;width:max-content;margin:10px 0 0}
+}
