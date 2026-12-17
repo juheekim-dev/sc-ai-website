@@ -30,6 +30,7 @@ export function generateMetadata() {
 // 크기 없이 시작하면 아이폰이 로고 폭 0으로 마퀴 이동 거리를 잡아 첫 방문 때 로고 줄이 비었다(12/9)
 const APPLY_LOGOS: { src: string; alt: string; w: number; h: number; className?: string }[] = [
   { src: "/logos/nexon.svg", alt: "NEXON", w: 238, h: 76 },
+  { src: "/logos/neople.webp", alt: "Neople", w: 743, h: 200, className: "logo-neople" },
   { src: "/logos/hyundai-autoever.svg", alt: "Hyundai AutoEver", w: 971, h: 285, className: "logo-autoever" },
   { src: "/logos/woongjin-t.webp", alt: "Woongjin", w: 225, h: 128, className: "logo-woongjin" },
   { src: "/logos/skonec-t.webp", alt: "SKONEC entertainment", w: 284, h: 88, className: "logo-skonec" },
@@ -45,7 +46,7 @@ function ApplyPartners() {
       <div className="apply-marquee">
         <div className="apply-marquee-track">
           {/* 세트마다 따로 움직인다(.apply-marquee-set) — 긴 띠 하나를 통째로 움직이면 아이폰(WebKit)이 띠를 조각(타일)으로
-              나눠 그리다 일부를 빠뜨려 로고 줄이 비었다(12/9). 한 세트(약 880px)는 조각으로 나뉘지 않는 크기.
+              나눠 그리다 일부를 빠뜨려 로고 줄이 비었다(12/9). 한 세트(약 1,045px)는 조각으로 나뉘지 않는 크기.
               2세트 — 한 세트가 마퀴 칸(최대 540px)보다 넓어 2세트면 이음매 없이 돈다 */}
           {Array.from({ length: 2 }).map((_, b) => (
             <div key={b} className="apply-marquee-set" aria-hidden={b === 0 ? undefined : true}>
