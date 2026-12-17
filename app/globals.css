@@ -24,8 +24,9 @@
        MarkAny  잉크 0.654 · 글자 0.436 — 여백이 많아 잉크가 작다  → 1.117
        AutoEver 잉크 0.972 · 글자 0.512 — 여백 없이 잘라낸 SVG라 작게 → 0.846
        paymint  잉크 1.0 · 글자(x높이) 0.47 → 0.87, 검은 굵은 글씨라 커 보여 한 단계 더 줄임(12/9) → 0.8, 넥슨 옆에서 여전히 커 보여 다시 줄임(12/17) → 0.68
+       Neople   잉크 1.0 · 글자(x높이) 0.27 — 위 말풍선이 높이를 차지해 글자가 작다 → 1.15(12/17, 정식 로고)
      쓰는 쪽은 마퀴 트랙에 --logo-h(=NEXON 높이)만 정하면 나머지가 따라온다. */
-  --logo-woongjin:1.745; --logo-skonec:1.153; --logo-markany:1.117; --logo-autoever:.846; --logo-paymint:.68;
+  --logo-woongjin:1.745; --logo-skonec:1.153; --logo-markany:1.117; --logo-autoever:.846; --logo-paymint:.68; --logo-neople:1.15;
 }
 
 /* ===== Base ===== */
