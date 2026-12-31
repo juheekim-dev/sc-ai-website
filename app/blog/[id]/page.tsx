@@ -7,6 +7,7 @@ import { supabase, publishAtVisibleOr, isScheduledFuture, type Post } from "@/li
 import { fmtDate } from "@/lib/format";
 import { renderBody } from "@/lib/postRender";
 import ViewCounter from "@/components/ViewCounter";
+import { capRevalidateUntil } from "@/lib/scheduledRevalidate";
 
 export const revalidate = 86400; // ISR 1일 — 내용은 어드민 저장 시 /api/revalidate 로만 바뀐다. 주기가 짧으면 봇 요청마다 재생성돼 Vercel ISR Writes 무료 한도(월 20만)를 넘긴다(2026-11-18). force-dynamic 금지(CPU 한도, 2026-10-19)
 
@@ -64,7 +65,11 @@ async function getPost(key: string): Promise<Post | null> {
       if (!byId.error && byId.data) p = byId.data as Post;
     }
     if (!p || p.published === false) return null;
-    if (isScheduledFuture(p.publish_at)) return null; // 예약 시각 전에는 비노출
+    if (isScheduledFuture(p.publish_at)) {
+      // 예약 시각 전에는 비노출. 이때 만든 404가 하루 동안 캐시되지 않게 공개 시각까지로 주기를 낮춘다.
+      await capRevalidateUntil(p.publish_at, p.id);
+      return null;
+    }
     return p;
   } catch (err) {
     console.error("post load failed:", err);

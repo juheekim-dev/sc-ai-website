@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./blog.css";
 import { supabase, publishAtVisibleOr, POST_LIST_COLUMNS, type PostListItem } from "@/lib/supabase";
+import { capRevalidateToNextScheduled } from "@/lib/scheduledRevalidate";
 import BlogClient from "./BlogClient";
 import { buildPageMetadata } from "@/lib/pageSeo";
 
@@ -40,6 +41,9 @@ export default async function BlogPage() {
     console.error("posts load failed:", err);
     error = true;
   }
+
+  // 1시간 안에 예약 글이 있으면 그 공개 시각에 목록이 다시 만들어지게 한다
+  await capRevalidateToNextScheduled("blog-list");
 
   return <BlogClient posts={posts} error={error} />;
 }
