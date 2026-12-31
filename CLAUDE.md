@@ -43,7 +43,7 @@ Supercoder AI 웹사이트 — **AIVIEW** 제품 랜딩 + 블로그/도입문의
 - **루트 layout에서 읽는 캐시는 전 페이지 주기의 상한이 된다.** `lib/siteTags.ts`의 `unstable_cache` 주기가 5분이었을 때 모든 페이지가 5분으로 끌려 내려갔다. 지금은 1일 + `/api/revalidate`에서 `site-tags` 태그 무효화. 레이아웃에 데이터 조회를 추가하면 `npm run build` 출력의 Revalidate 열을 확인한다.
 - **목록 페이지에 본문(content)을 싣지 않는다.** `/blog`는 `POST_LIST_COLUMNS`(`lib/supabase.ts`)만 조회한다. 그래서 블로그 검색은 제목·요약·카테고리·태그만 대상이다. RSS는 최신 20개.
 - **"저장하면 바로 반영"은 `/api/revalidate`가 담당.** 어드민(`AdminClient.tsx`)은 posts·updates·faq·legal_docs·page_seo·site_settings 저장/삭제 직후 `revalidateSite(paths?)`(`lib/revalidateClient.ts`)를 호출한다. 서버는 Supabase 세션 토큰을 검증하고 `admins`에 있는 이메일만 통과시킨 뒤 `revalidatePath`를 실행한다. 새 어드민 저장 지점을 만들면 같은 호출을 붙인다.
-- **예약 발행(publish_at)은 최대 1시간 지연**될 수 있다(목록·RSS·사이트맵 ISR 주기). 정확한 시각이 중요하면 그 시각에 어드민에서 아무 저장이나 한 번 하거나 `/api/revalidate`를 호출한다.
+- **예약 발행(publish_at):** 블로그 상세는 예약 글이면 그 렌더의 주기를 공개 시각까지로 낮추고, 블로그 목록은 다음 예약 글의 공개 시각까지로 낮춘다(`lib/scheduledRevalidate.ts`, 2026-12-31). 예약 전 404가 하루 동안 캐시돼 공개 뒤에도 404가 나던 문제(12/23·12/31)를 막는다. ISR 특성상 공개 시각 뒤 첫 요청 1회는 이전 응답을 받는다. RSS·사이트맵은 여전히 최대 1시간 지연, 정확한 시각이 중요하면 그 시각에 어드민에서 아무 저장이나 한 번 한다.
 - **middleware.ts는 제거됨.** `*.vercel.app` 접근 noindex 헤더는 `next.config.mjs`의 `headers()`(host 조건)로 옮겼다. 미들웨어가 필요해지면 호출 비용을 먼저 따진다.
 
 ## Backend (Supabase)
